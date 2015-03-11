@@ -1,3 +1,5 @@
+This java library provides a platform-independent way to access standard serial ports without requiring external libraries, native code, or any other tools.  A general feature list includes:
+
   * Platform-independent library deployment (automatically uses correct native library based on current architecture),
   * Very lightweight and efficient implementation,
   * Enumerates all available serial ports on a machine,
@@ -12,8 +14,8 @@
     * New data is available for reading,
     * All data has been successfully written, or
     * A complete fixed-length data packet has arrived
-
-==Supported Platforms==
+----
+====Supported Platforms====
 
   * 32/64-bit Windows XP and later
   * 32/64-bit Mac OS X Tiger (10.4) and later
