@@ -39,7 +39,7 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion
 
 `export JDK_HOME=/usr/lib/jvm/java-6-jdk`
 
-Change directories to the following project directory: "{DOWNLOAD_LOCATION}/jSerialComm/src/main/cpp/Linux/"
+Change to the following project directory: "{DOWNLOAD_LOCATION}/jSerialComm/src/main/cpp/Linux/"
 
 Run the following commands in order:
 
