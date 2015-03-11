@@ -5,8 +5,8 @@ Building this library yourself is not advised (at least not for distribution) as
 
 If you do choose to build this library for your specific system, the recommended methodology is to use Gradle coupled with the Java SDK, version 1.6 (for backward compatibility).  These tools can be obtained from the following locations:
 
-  * The Java SDK (JDK), version 1.6: http://www.oracle.com/technetwork/java/archive-139210.html
-  * Gradle: https://gradle.org/
+  * [[The Java SDK (JDK), version 1.6|http://www.oracle.com/technetwork/java/archive-139210.html]]
+  * [[Gradle|https://gradle.org/]]
 
 Please note that there may be alternate methods of obtaining the Java JDK based on your operating system (especially certain Linux distributions).
 
@@ -70,7 +70,7 @@ The resulting jSerialComm library can be found in the project directory ".../jSe
 ----
 ####Windows####
 
-Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2010 Express) from https://www.visualstudio.com/downloads/download-visual-studio-vs.
+Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2010 Express) from [[here|https://www.visualstudio.com/downloads/download-visual-studio-vs]].
 
 Open a command prompt (`Run->'cmd'`) and change to the following project directory:  **jSerialComm\src\main\cpp\Windows\**
 
