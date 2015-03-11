@@ -14,8 +14,9 @@ This java library provides a platform-independent way to access standard serial 
     * New data is available for reading,
     * All data has been successfully written, or
     * A complete fixed-length data packet has arrived
+
 ----
-====Supported Platforms====
+####Supported Platforms####
 
   * 32/64-bit Windows XP and later
   * 32/64-bit Mac OS X Tiger (10.4) and later
