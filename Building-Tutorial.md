@@ -10,7 +10,7 @@ If you do choose to build this library for your specific system, the recommended
 
 Please note that there may be alternate methods of obtaining the Java JDK based on your operating system (especially certain Linux distributions).
 
-If you would like to edit any of the source code or view it in an IDE (such as Eclipse), you can automatically create the Eclipse project files by entering the following instruction on a command line or terminal from the base directory of this project ({DOWNLOAD_LOCATION}/jSerialComm/):
+If you would like to edit any of the source code or view it in an IDE (such as Eclipse), you can automatically create the Eclipse project files by entering the following instruction on a command line or terminal from the base directory of this project (*{DOWNLOAD_LOCATION}/jSerialComm/*):
 
 `gradle eclipse`
 
@@ -39,7 +39,7 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion
 
 `export JDK_HOME=/usr/lib/jvm/java-6-jdk`
 
-Change directories to "{DOWNLOAD_LOCATION}/jSerialComm/src/main/cpp/Linux/", and run the following commands in order:
+Change directories to *{DOWNLOAD_LOCATION}/jSerialComm/src/main/cpp/Linux/*, and run the following commands in order:
 
 ```
 make
@@ -47,7 +47,7 @@ cd ../../../..
 gradle build
 ```
 
-The resulting jSerialComm library can be found in the project directory "{DOWNLOAD_LOCATION}/jSerialComm/build/libs/" under the name "jSerialComm-{VERSION}.jar"
+The resulting jSerialComm library can be found in the project directory *{DOWNLOAD_LOCATION}/jSerialComm/build/libs/* under the name "jSerialComm-{VERSION}.jar"
 
 ----
 ####Mac OS X####
@@ -72,9 +72,9 @@ The resulting jSerialComm library can be found in the project directory ".../jSe
 
 Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2010 Express) from https://www.visualstudio.com/downloads/download-visual-studio-vs.
 
-Open a command prompt (`Run->'cmd'`) and change to the following project directory:  "{DOWNLOAD_LOCATION}\jSerialComm\src\main\cpp\Windows\"
+Open a command prompt (`Run->'cmd'`) and change to the following project directory:  *{DOWNLOAD_LOCATION}\jSerialComm\src\main\cpp\Windows\*
 
-On Windows, the Visual Studio Compiler must be configured to build either 32- or 64-bit binaries but never both at the same time.  Therefore, you will have to build binaries for the two architectures separately. For the following commands, {VC_DIRECTORY} is the installation directory of your Visual Studio C++ Compiler (for example: C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC). Run the following commands in order:
+On Windows, the Visual Studio Compiler must be configured to build either 32- or 64-bit binaries but never both at the same time.  Therefore, you will have to build binaries for the two architectures separately. For the following commands, {VC_DIRECTORY} is the installation directory of your Visual Studio C++ Compiler (for example: *C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC*). Run the following commands in order:
 
 ```
 {VC_DIRECTORY}\vcvarsall.bat x64
@@ -85,4 +85,4 @@ cd ..\..\..\..
 gradle build
 ```
 
-The resulting jSerialComm library can be found in the project directory "{DOWNLOAD_LOCATION}\jSerialComm\build\libs\" under the name "jSerialComm-{VERSION}.jar"
+The resulting jSerialComm library can be found in the project directory *{DOWNLOAD_LOCATION}\jSerialComm\build\libs\* under the name "jSerialComm-{VERSION}.jar"
