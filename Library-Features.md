@@ -8,7 +8,7 @@ This java library provides a platform-independent way to access standard serial 
   * Configurable port timeouts (blocking and non-blocking) for both reading and writing
   * Configurable flow control parameters for the serial port (CTS, RTS/CTS, DSR, DTR/DSR, XOn/XOff)
   * Ability to read and write raw data bytes directly to the serial port
-  * Ability to read and write byte streams via Java's [[InputStream|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html]] and [[OutputStream|http://docs.oracle.com/javase/7/docs/api/java/io/OutputStream.html]] interfaces
+  * Ability to read and write byte streams via Java's [[InputStream|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html]] and [[OutputStream|http://docs.oracle.com/javase/7/docs/api/java/io/OutputStream.html]]
   * Event-based reading and writing capabilities via callbacks
   * Callback notification when:
     * New data is available for reading
