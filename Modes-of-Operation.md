@@ -14,12 +14,14 @@ The following list indicates the modes of operation possible using this library,
     * [For Full Packet Reception](#for-full-packet-reception)
     * [For Write Status](#for-write-status)
 
+Note that no matter what mode you choose, a caveat is that any call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
+
+Specify what the defaults are.
+
 ----
 ####Non-Blocking Mode####
 
 In non-blocking mode, a call to any of the `read()` or `readBytes()` methods will return immediately with any available data. If no data is available, it will return immediately with a 0 to indicate no data.
-
-The only caveat is that a call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_NONBLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_NONBLOCKING]].
 
@@ -27,32 +29,42 @@ To specify this mode of operation, you must call the [[setComPortTimeouts()|http
 
 In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter have elapsed **or** at least 1 byte of data can be read.
 
-The only caveat is that a call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
-
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
 
 ####Read/Write Semi-Blocking Mode####
 
 In this mode, a call to any of the `read()`, `readBytes()`, `write()`, or `writeBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* or *newWriteTimeout* parameters have elapsed **or** at least 1 byte of data can be read or written.
 
-The only caveat is that a call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
-
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING &#124; TIMEOUT_WRITE_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
 
 ####Read Semi-Blocking/Write Full-Blocking Mode####
 
+In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter have elapsed **or** at least 1 byte of data can be read. A call to any of the `write()` or `writeBytes()` methods will block until the number of milliseconds specified by the *newWriteTimeout* parameter have elapsed **or** the total number of requested bytes can be written.
+
+To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING &#124; TIMEOUT_WRITE_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
+
 ####Read Full-Blocking Mode####
+
+In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter have elapsed **or** the total number of requested bytes can be read.
+
+To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_READ_BLOCKBLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
 
 ####Read Full-Blocking/Write Semi-Blocking Mode####
 
+In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter have elapsed **or** the total number of requested bytes can be read. A call to any of the `write()` or `writeBytes()` methods will block until the number of milliseconds specified by the *newWriteTimeout* parameter have elapsed **or**at least 1 byte of data can be written.
+
+To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_BLOCKING &#124; TIMEOUT_WRITE_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
+
 ####Read/Write Full-Blocking Mode####
+
+In this mode, a call to any of the `read()`, `readBytes()`, `write()`, or `writeBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* or *newWriteTimeout* parameters have elapsed **or** the total number of requested bytes can be read or written.
+
+To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_BLOCKING &#124; TIMEOUT_WRITE_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
 
 ####Event-Driven Callback Mode####
 
 #####For Data Availability#####
 #####For Full Packet Reception#####
 #####For Write Status#####
-
-Specify which modes cannot be mixed
 
 If you enter event-driven mode, you cannot be in non-blocking mode, will automatically switch to ...
