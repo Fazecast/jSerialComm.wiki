@@ -52,7 +52,7 @@ The resulting jSerialComm library can be found in the project directory **jSeria
 ----
 ####Mac OS X####
 
-Ensure that Xcode is installed on your system.  If it is not, it can be downloaded via the App Store.
+Ensure that Xcode is installed on your system.  If it is not, it can be downloaded via the [[App Store|http://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12]].
 
 Ensure that the JDK_HOME environment variable has been set for the 1.6 version of your Java SDK.  The correct directory can usually be found by entering the following command:  readlink -f /usr/bin/java
 Export the result of this command UP TO BUT NOT INCLUDING the /jre/... portion using the 'export' command.  For example, if 'readlink' produced "/usr/lib/jvm/java-6-jdk/jre/bin/java" as an output, the export command would look like:  export JDK_HOME=/usr/lib/jvm/java-6-jdk
