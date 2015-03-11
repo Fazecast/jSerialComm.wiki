@@ -15,40 +15,55 @@ This will return an array of `SerialPort` objects through which you can iterate.
 
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
+----
 ####Import Using an Automated Build System####
 
-Instead of manually copying the *jSerialComm.jar* file into your own project, you can automatically add it as a dependency from the Maven Central Repository. Use the following dependency declaration depending on your build system:
+Instead of manually copying the *jSerialComm.jar* file into your own project, you can automatically add it as a dependency from the [[Maven Central Repository|http://search.maven.org/]]. Use one of the following dependency declarations depending on the build system you are using:
 
-Maven:
+#####*Maven*#####
 
+```
 <dependency>
 	<groupId>com.fazecast.jSerialComm</groupId>
 	<artifactId>jSerialComm</artifactId>
 	<version>1.0.0</version>
 </dependency>
+```
 
-Ivy:
+#####*Ivy*#####
 
+```
 <dependency org="com.fazecast.jSerialComm" name="jSerialComm" rev="1.0.0"/>
+```
 
-Grape:
+#####*Grape*#####
 
+```
 @Grapes(
 	@Grab(group='com.fazecast.jSerialComm', module='jSerialComm', version='1.0.0')
 )
+```
 
-Gradle:
+#####*Gradle*#####
 
+```
 'com.fazecast.jSerialComm:jSerialComm:1.0.0'
+```
 
-Buildr:
+#####*Buildr*#####
 
+```
 'com.fazecast.jSerialComm:jSerialComm:jar:1.0.0'
+```
 
-SBT:
+#####*SBT*#####
 
+```
 libraryDependencies += "com.fazecast.jSerialComm" % "jSerialComm" % "1.0.0"
+```
 
-Leiningen:
+#####*Leiningen*#####
 
+```
 [com.fazecast.jSerialComm/jSerialComm "1.0.0"]
+```
