@@ -11,8 +11,8 @@ The following list indicates the modes of operation possible using this library,
   * [Read/Write Full-Blocking Mode](#readwrite-full-blocking-mode)
   * [Event-Driven Callback Mode](#event-driven-callback-mode)
     * [For Data Availability](#for-data-availability)
-    * [For Full Packet Reception](#for-full-packet-reception)
     * [For Write Status](#for-write-status)
+    * [For Full Packet Data Reception](#for-full-packet-data-reception)
 
 Note that no matter what mode you choose, a caveat is that any call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
 
@@ -63,8 +63,26 @@ To specify this mode of operation, you must call the [[setComPortTimeouts()|http
 
 ####Event-Driven Callback Mode####
 
-#####For Data Availability#####
-#####For Full Packet Reception#####
-#####For Write Status#####
+In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. Note that none of the timeouts you may have specified in an earlier call to [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] will be adhered to in this mode.
 
-If you enter event-driven mode, you cannot be in non-blocking mode, will automatically switch to ...
+The events you can listen for are:
+
+#####*For Data Availability*#####
+
+In this case, your callback will be triggered whenever there is **any** data available to be read over the serial port. Once your callback is triggered, you can optionally call [[bytesAvailable()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#bytesAvailable--]] to determine how much data is available to read, and you actually read the data using any of the `read()` or `readBytes()` methods.
+
+To specify this mode of operation, you simply register a [[SerialPortDataListener||http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]] to enable this mode. Please refer to [[this|Event Mode]] usage wiki for an example of how to use this functionality.
+
+#####*For Write Status*#####
+
+In this case, your callback will be triggered whenever all data you have written using any of the `write()` or `writeBytes()` methods has actually been transmitted.
+
+Note that this mode of operation is only functional on Windows operating systems due to limitations in Linux's handling of serial writes.
+
+To specify this mode of operation, you simply register a [[SerialPortDataListener||http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]] to enable this mode.
+
+#####*For Full Packet Data Reception*#####
+
+In this case, your callback will be triggered whenever a set amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
+
+To specify this mode of operation, you simply register a [[SerialPortPacketListener||http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that in order to enable this mode, you must override both the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]] **and** the [[getPacketSize()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html#getPacketSize--]] method to return the number of data bytes you expect receive when your callback is triggered. Please refer to [[this|Event Mode]] usage wiki for an example of how to use this functionality.
