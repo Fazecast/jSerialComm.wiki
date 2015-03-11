@@ -2,7 +2,7 @@ Although this library was designed to be as simple and flexible as possible, you
 
 The following list indicates the modes of operation possible using this library, as well as a description of what each mode entails and how to enable it:
 
-  * [[Non-Blocking Mode|#Non-Blocking]]
+  * [Non-Blocking Mode](#non-blocking-mode)
   * Read Semi-Blocking Mode
   * Read/Write Semi-Blocking Mode
   * Read Semi-Blocking/Write Full-Blocking Mode
