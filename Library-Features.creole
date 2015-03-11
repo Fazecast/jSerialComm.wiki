@@ -1,5 +1,3 @@
-==Library Features==
-
   * Platform-independent library deployment (automatically uses correct native library based on current architecture),
   * Very lightweight and efficient implementation,
   * Enumerates all available serial ports on a machine,
