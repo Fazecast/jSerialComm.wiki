@@ -1,6 +1,12 @@
 One of the most convenient features of this library is that it allows you to simply include the JAR file in your custom project, and it will automatically select and load the correct native library for your platform and architecture. As such, you can make use of this library by simply copying the *jSerialComm.jar* file into your project directory and linking to it as you would any other JAR file.
 
-To access the contents of the library in your project, make sure to `import com.fazecast.jSerialComm.*` into your java files. You can then generate a list of all available serial ports on your system (real or virtual), by calling the following static method: `SerialPort.getCommPorts()`. This will return an array of `SerialPort` objects through which you can iterate. See the Javadoc files under [Javadoc Library Reference] for a complete overview of this library and its methods.
+To access the contents of the library in your project, make sure to `import com.fazecast.jSerialComm.*` into your java files. You can then generate a list of all available serial ports on your system (real or virtual), by calling the following static method:
+
+```
+SerialPort.getCommPorts()
+```
+
+This will return an array of `SerialPort` objects through which you can iterate. See the Javadoc files under [Javadoc Library Reference] for a complete overview of this library and its methods.
 
 *Note for Linux users:* Serial port access is limited to certain users and groups in Linux. To enable user access, you must open a terminal and enter the following commands before *jSerialComm* will be able to access the ports on your system. (Note, this must only be done once for each user):
 
