@@ -1,4 +1,4 @@
-Building this library yourself is not advised (at least not for distribution) as it requires native compilation across multiple platforms. It is recommended to simply use the pre-built jSerialComm library in your application.  For installation instructions, please refer to the [[Installation]] wiki.
+Building this library yourself is not advised (at least not for distribution) as it requires native compilation across multiple platforms. It is recommended to simply use the pre-built *jSerialComm.jar* library in your application.  For installation instructions, please refer to the [[Installation]] wiki.
 
 ----
 ####Required Tools####
@@ -47,7 +47,7 @@ cd ../../../..
 gradle build
 ```
 
-The resulting jSerialComm library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
+The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
 ####Mac OS X####
@@ -70,7 +70,7 @@ cd ../../../..
 gradle build
 ```
 
-The resulting jSerialComm library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
+The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
 ####Windows####
@@ -90,4 +90,4 @@ cd ..\..\..\..
 gradle build
 ```
 
-The resulting jSerialComm library can be found in the project directory **jSerialComm\build\libs\** under the name "jSerialComm-{VERSION}.jar"
+The resulting *jSerialComm* library can be found in the project directory **jSerialComm\build\libs\** under the name "jSerialComm-{VERSION}.jar"
