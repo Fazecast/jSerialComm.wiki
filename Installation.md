@@ -20,7 +20,7 @@ Replace the *username* parameter with your current username. (If you are not sur
 
 Instead of manually copying the *jSerialComm.jar* file into your own project, you can automatically add it as a dependency from the [[Maven Central Repository|http://search.maven.org/]]. Use one of the following dependency declarations depending on the build system you are using:
 
-#####*Maven*#####
+#####*<u>Maven</u>*#####
 
 ```
 <dependency>
@@ -30,13 +30,13 @@ Instead of manually copying the *jSerialComm.jar* file into your own project, yo
 </dependency>
 ```
 
-#####*Ivy*#####
+#####*<u>Ivy</u>*#####
 
 ```
 <dependency org="com.fazecast.jSerialComm" name="jSerialComm" rev="1.0.0"/>
 ```
 
-#####*Grape*#####
+#####*<u>Grape</u>*#####
 
 ```
 @Grapes(
@@ -44,25 +44,25 @@ Instead of manually copying the *jSerialComm.jar* file into your own project, yo
 )
 ```
 
-#####*Gradle*#####
+#####*<u>Gradle</u>*#####
 
 ```
 'com.fazecast.jSerialComm:jSerialComm:1.0.0'
 ```
 
-#####*Buildr*#####
+#####*<u>Buildr</u>*#####
 
 ```
 'com.fazecast.jSerialComm:jSerialComm:jar:1.0.0'
 ```
 
-#####*SBT*#####
+#####*<u>SBT</u>*#####
 
 ```
 libraryDependencies += "com.fazecast.jSerialComm" % "jSerialComm" % "1.0.0"
 ```
 
-#####*Leiningen*#####
+#####*<u>Leiningen</u>*#####
 
 ```
 [com.fazecast.jSerialComm/jSerialComm "1.0.0"]
