@@ -1,13 +1,7 @@
-[[Introduction]]
-
-[[Library Features]]
-
-[[Building Tutorial]]
-
-[[Installation]]
-
-[[Modes of Operation]]
-
-[[Usage Examples]]
-
-[[Troubleshooting]]
+  * **[[Introduction]]**
+  * **[[Library Features]]**
+  * **[[Building Tutorial]]**
+  * **[[Installation]]**
+  * **[[Modes of Operation]]**
+  * **[[Usage Examples]]**
+  * **[[Troubleshooting]]**
