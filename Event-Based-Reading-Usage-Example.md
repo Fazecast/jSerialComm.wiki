@@ -12,7 +12,25 @@ The events you can listen for are:
 
 In this case, your callback will be triggered whenever there is **any** data available to be read over the serial port. Once your callback is triggered, you can optionally call [[bytesAvailable()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#bytesAvailable--]] to determine how much data is available to read, and you must actually read the data using any of the `read()` or `readBytes()` methods.
 
-The following example shows how to use this event trigger:
+The following example shows one way to use this event trigger:
+
+```
+SerialPort comPort = SerialPort.getCommPorts()[0];
+comPort.openPort();
+comPort.addDataListener(new SerialPortDataListener() {
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_AVAILABLE; }
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE)
+         return;
+      byte[] newData = new byte[comPort.bytesAvailable()];
+      int numRead = comPort.readBytes(newData, newData.length);
+      System.out.println("Read " + numRead + " bytes.");
+   }
+});
+```
 
 #####Data Writing Successful Example#####
 
@@ -20,7 +38,26 @@ In this case, your callback will be triggered whenever all data you have written
 
 Note that this mode of operation is only functional on Windows operating systems due to limitations in Linux's handling of serial writes.
 
-The following example shows how to use this event trigger:
+The following example shows one way to use this event trigger:
+
+```
+SerialPort comPort = SerialPort.getCommPorts()[0];
+comPort.openPort();
+comPort.addDataListener(new SerialPortDataListener() {
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_AVAILABLE; }
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE)
+         return;
+      SerialPort comPort = event.getSerialPort();
+      byte[] newData = new byte[comPort.bytesAvailable()];
+      int numRead = comPort.readBytes(newData, newData.length);
+      System.out.println("Read " + numRead + " bytes.");
+   }
+});
+```
 
 #####Fixed-Length Data Packet Received#####
 
@@ -28,4 +65,24 @@ In this case, your callback will be triggered whenever a set amount of data has 
 
 *Note* that in this case, you must implement the [[SerialPortPacketListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
 
-The following example shows how to use this event trigger:
+The following example shows one way to use this event trigger:
+
+```
+SerialPort comPort = SerialPort.getCommPorts()[0];
+comPort.openPort();
+comPort.addDataListener(new SerialPortPacketListener() {
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      byte[] newData = event.getReceivedData();
+      System.out.println("Received data of size: " + newData.length);
+      for (int i = 0; i < newData.length; ++i)
+         System.out.print((char)newData[i]);
+      System.out.println("\n");
+   }
+   @Override
+   public int getPacketSize() { return 100; }
+});
+```
