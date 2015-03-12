@@ -3,7 +3,7 @@ There are many times when it could prove beneficial to ensure that a read call a
 ```
 SerialPort comPort = SerialPort.getCommPorts()[0];
 comPort.openPort();
-comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 1000, 0);
+comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 100, 0);
 try {
    while (true)
    {
@@ -30,7 +30,7 @@ try {
 } catch (Exception e) { e.printStackTrace(); }
 ```
 
-In this case, the `readBytes()` call should **always** return with the requested 1024 bytes unless this number of bytes has not been transmitted over the serial port for a full second (1000 milliseconds).
+In this case, the `readBytes()` call should **always** return the requested 1024 bytes unless this number of bytes has not been transmitted over the serial port for a full second (1000 milliseconds), as specified in the `setComPortTimeouts()` method.
 
 If you would like to ensure that the `readBytes()` call **never** returns until the full expected read size has been fulfilled, simply replace the `setComPortTimeouts()` line with the following:
 
