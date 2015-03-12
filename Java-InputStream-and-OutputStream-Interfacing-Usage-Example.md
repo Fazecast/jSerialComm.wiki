@@ -3,7 +3,7 @@ If you prefer to use the standardized Java [[InputStream|http://docs.oracle.com/
 ```
 SerialPort comPort = SerialPort.getCommPorts()[0];
 comPort.openPort();
-comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_BLOCKING, 100, 0);
+comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 100, 0);
 InputStream in = comPort.getInputStream();
 try
 {
@@ -12,3 +12,5 @@ try
    in.close();
 } catch (Exception e) { e.printStackTrace(); }
 ```
+
+*Note*: The call to `setComPortTimeouts()` is unnecessary as the library will function correctly without it; however, setting a semi-blocking read timeout will decrease CPU load as it will rely on the operating system to block until a value is received.
