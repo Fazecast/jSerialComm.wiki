@@ -12,6 +12,7 @@ try {
       System.out.println("Read " + numRead + " bytes.");
    }
 } catch (Exception e) { e.printStackTrace(); }
+comPort.closePort();
 ```
 
 If you would like to ensure that the `readBytes()` call **never** returns until at least a single data byte has been read, simply replace the `setComPortTimeouts()` line with the following:
@@ -35,6 +36,7 @@ try {
       System.out.println("Read " + numRead + " bytes.");
    }
 } catch (Exception e) { e.printStackTrace(); }
+comPort.closePort();
 ```
 
 In this case, the `readBytes()` call should **always** return the requested 1024 bytes unless this number of bytes has not been transmitted over the serial port for a full second (1000 milliseconds), as specified in the `setComPortTimeouts()` method.
