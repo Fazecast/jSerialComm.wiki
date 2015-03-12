@@ -1,6 +1,6 @@
-Table of contents to:
+Please refer to the following pages for code-based examples of how to use this library in its various modes of operation:
 
-Non-Blocking Reading
-Blocking and Semi-Blocking Reading
-Java InputStream and OutputStream
-Event-Based Reading
+  * [[Non-Blocking Reading/Polling|Usage]]
+  * [[Blocking and Semi-Blocking Reading|Usage]]
+  * [[Java InputStream/OutputStream Interfacing|Usage]]
+  * [[Event-Based Reading|Usage]]
