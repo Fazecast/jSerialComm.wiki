@@ -90,5 +90,7 @@ static public void main(String[] args)
    PacketListener listener = new PacketListener();
    comPort.addDataListener(listener);
    try { Thread.sleep(5000); } catch (Exception e) { e.printStackTrace(); }
+   comPort.removeDataListener();
+   comPort.closePort();
 }
 ```
