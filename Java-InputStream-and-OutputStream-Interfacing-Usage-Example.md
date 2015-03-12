@@ -11,6 +11,7 @@ try
       System.out.print((char)in.read());
    in.close();
 } catch (Exception e) { e.printStackTrace(); }
+comPort.closePort();
 ```
 
 *Note*: The call to `setComPortTimeouts()` is unnecessary as the library will function correctly without it; however, setting a semi-blocking read timeout will decrease CPU load as it will rely on the operating system to block until a value is received.
