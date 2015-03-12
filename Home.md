@@ -9,4 +9,4 @@
 ----
 This project is under active development, so check this page and the Wiki for up to date information about its current functionality and implementation status. If you like or appreciate this project and would like to make a donation, please use the button below. All help is GREATLY appreciated!
 
-![](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=22RCWC5SVHFK6 https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)
+[![](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=22RCWC5SVHFK6)
