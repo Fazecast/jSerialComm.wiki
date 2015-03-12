@@ -17,7 +17,7 @@ try {
 If you would like to ensure that the `readBytes()` call **never** returns until at least a single data byte has been read, simply replace the `setComPortTimeouts()` line with the following:
 
 ```
-comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_BLOCKING, 0, 0);
+comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_SEMI_BLOCKING, 0, 0);
 ```
 
 ----
