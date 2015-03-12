@@ -20,6 +20,7 @@ If you would like to ensure that the `readBytes()` call **never** returns until 
 comPort.setComPortTimeouts(SerialPort.TIMEOUT_READ_BLOCKING, 0, 0);
 ```
 
+----
 Similarly, there are times when you know *a priori* the amount of data you expect to read at any given time.  In these cases, you would not like a `read()` call to return before **all** of the expected data bytes have been read. This behavior can be coupled with a read timeout to ensure that the call does not block indefinitely, like so:
 
 ```
