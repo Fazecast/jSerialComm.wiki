@@ -14,6 +14,7 @@ try {
       System.out.println("Read " + numRead + " bytes.");
    }
 } catch (Exception e) { e.printStackTrace(); }
+comPort.closePort();
 ```
 
 If you were already in a different mode of operation, you can enable non-blocking/polling mode by calling the following method at any point in time:
