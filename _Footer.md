@@ -1,1 +1,1 @@
-&#169; 2015 Fazecast, Inc.
+Copyright &#169; 2015 Fazecast, Inc. All rights reserved.
