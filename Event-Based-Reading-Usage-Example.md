@@ -45,16 +45,12 @@ SerialPort comPort = SerialPort.getCommPorts()[0];
 comPort.openPort();
 comPort.addDataListener(new SerialPortDataListener() {
    @Override
-   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_AVAILABLE; }
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_WRITTEN; }
    @Override
    public void serialEvent(SerialPortEvent event)
    {
-      if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE)
-         return;
-      SerialPort comPort = event.getSerialPort();
-      byte[] newData = new byte[comPort.bytesAvailable()];
-      int numRead = comPort.readBytes(newData, newData.length);
-      System.out.println("Read " + numRead + " bytes.");
+      if (event.getEventType() == SerialPort.LISTENING_EVENT_DATA_WRITTEN)
+         System.out.println("All bytes were successfully transmitted!");
    }
 });
 ```
@@ -65,14 +61,17 @@ In this case, your callback will be triggered whenever a set amount of data has 
 
 *Note* that in this case, you must implement the [[SerialPortPacketListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
 
-The following example shows one way to use this event trigger:
+The following example shows one way to use this event trigger. Notice that in this example, we actually define a qualified listener class instead of passing in an anonymous one as in the previous examples. Either method is fine, and both are shown simply for illustrative purposes:
 
 ```
-SerialPort comPort = SerialPort.getCommPorts()[0];
-comPort.openPort();
-comPort.addDataListener(new SerialPortPacketListener() {
+private final class PacketListener implements SerialPortPacketListener
+{
    @Override
    public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
+
+   @Override
+   public int getPacketSize() { return 100; }
+
    @Override
    public void serialEvent(SerialPortEvent event)
    {
@@ -82,7 +81,14 @@ comPort.addDataListener(new SerialPortPacketListener() {
          System.out.print((char)newData[i]);
       System.out.println("\n");
    }
-   @Override
-   public int getPacketSize() { return 100; }
-});
+}
+
+static public void main(String[] args)
+{
+   SerialPort comPort = SerialPort.getCommPorts()[0];
+   comPort.openPort();
+   PacketListener listener = new PacketListener();
+   comPort.addDataListener(listener);
+   try { Thread.sleep(5000); } catch (Exception e) { e.printStackTrace(); }
+}
 ```
