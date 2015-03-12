@@ -1,4 +1,4 @@
-If you prefer to use the standardized Java [[InputStream|d]]/[[OutputStream|d]] interfaces to interact with the serial port, you can do so by requesting these interfaces directly from the [[SerialPort|d]] object as follows:
+If you prefer to use the standardized Java [[InputStream|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html]]/[[OutputStream|http://docs.oracle.com/javase/7/docs/api/java/io/OutputStream.html]] interfaces to interact with the serial port, you can do so by requesting these interfaces directly from the [[SerialPort|d]] object as follows:
 
 ```
 SerialPort comPort = SerialPort.getCommPorts()[0];
