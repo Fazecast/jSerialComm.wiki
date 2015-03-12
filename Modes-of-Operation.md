@@ -16,7 +16,7 @@ The following list indicates the modes of operation possible using this library,
 
 *Note that no matter what mode you choose*: any call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
 
-Specify what the defaults are.
+If you simply open the port without specifying any particular mode, it will default to opening in [Non-Blocking Mode](#non-blocking-mode)
 
 ----
 ####Non-Blocking Mode####
