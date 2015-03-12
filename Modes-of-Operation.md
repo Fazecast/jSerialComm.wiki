@@ -14,7 +14,7 @@ The following list indicates the modes of operation possible using this library,
     * [For Write Status](#for-write-status)
     * [For Full Packet Data Reception](#for-full-packet-data-reception)
 
-Note that no matter what mode you choose, a caveat is that any call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
+*Note that no matter what mode you choose*: any call to the Java [[InputStream.read()|http://docs.oracle.com/javase/7/docs/api/java/io/InputStream.html#read()]] function will always block forever until the next byte of data is available. This occurs in order to adhere to the Java standard.
 
 Specify what the defaults are.
 
