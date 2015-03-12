@@ -6,7 +6,7 @@
   * **[[Usage Examples]]**
     * **[[Non-Blocking|Nonblocking Reading Usage Example]]**
     * **[[Blocking|Blocking and Semiblocking Reading Usage Example]]**
-    * **[[InputStream/OutputStream|Java InputStream and OutputStream Interfacing Usage Example]]**
+    * **[[Input/OutputStream|Java InputStream and OutputStream Interfacing Usage Example]]**
     * **[[Event-Based|Event Based Reading Usage Example]]**
   * **[[API Documentation|http://fazecast.github.io/jSerialComm/javadoc/]]**
   * **[[Troubleshooting]]**
