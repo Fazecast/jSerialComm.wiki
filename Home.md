@@ -13,6 +13,4 @@ This project is under active development, so check this page and the Wiki for up
 
 If you are a user and encounter a bug or have a feature request, please inform us via the [[Issues|https://github.com/Fazecast/jSerialComm/issues]] page so that we can improve our product. Thanks!
 
-<p align="center"></p>
-
 <p align="center"><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=22RCWC5SVHFK6"><img src ="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" /></a></p>
