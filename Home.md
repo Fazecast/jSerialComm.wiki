@@ -1,10 +1,18 @@
 ![](http://fazecast.github.io/jSerialComm/images/logo-with-title-black.png)
-<br />*A platform-independent serial port access library for Java*
+<br />*A platform-independent serial port access library for Java*<br />
+**Current Version**: *1.0.0*
 
 ----
 ###What is jSerialComm?###
 
 *jSerialComm* is a Java library designed to provide a platform-independent way to access standard serial ports without requiring external libraries, native code, or any other tools. It is meant as an alternative to RxTx and the (deprecated) Java Communications API, with increased ease-of-use and an enhanced support for timeouts.
+
+----
+###How Do I Get It?###
+
+We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.0.0.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
+
+Finally, if you'd like to browse the source code or build the library yourself, you can do so by cloning the Git repository from this site.
 
 ----
 ###How Can I Get Involved?###
