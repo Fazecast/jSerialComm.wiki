@@ -9,10 +9,12 @@
 ----
 **2) The library does not seem to be working under my Linux distribution. The _open()_ function always returns *false*, or it prints out an error about "permission denied."**
 
- Serial port access is limited to certain users and groups in Linux. To remedy this, open a terminal and enter the following commands:
+ Serial port access is limited to certain users and groups in Linux. To remedy this, open a terminal and enter the following commands.  Don't worry if some of the commands fail. All of these groups may not exist on every Linux distro. (Note, this process must only be done once for each user):
 
   * `sudo usermod -a -G uucp` *username*
   * `sudo usermod -a -G dialout` *username*
+  * `sudo usermod -a -G lock` *username*
+  * `sudo usermod -a -G tty` *username*
 
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
