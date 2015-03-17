@@ -12,6 +12,8 @@ This will return an array of `SerialPort` objects through which you can iterate.
 
  * `sudo usermod -a -G uucp` *username*
  * `sudo usermod -a -G dialout` *username*
+ * `sudo usermod -a -G lock` *username*
+ * `sudo usermod -a -G tty` *username*
 
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
