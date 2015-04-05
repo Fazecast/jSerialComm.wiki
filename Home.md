@@ -10,7 +10,7 @@
 ----
 ###How Do I Get It?###
 
-We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.0.0.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
+We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.0.1.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
 
 Finally, if you'd like to browse the source code or build the library yourself, you can do so by cloning the Git repository from this site.
 
