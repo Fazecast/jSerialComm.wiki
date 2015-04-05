@@ -23,7 +23,7 @@ Once the required tools have been installed, refer to the section corresponding 
 
 To build the library on Linux, you will need both the 32- and 64-bit header files and libraries associated with the C Standard Library and GCC. On some distributions, these packages can be obtained by installing the *multilib* versions of the required Linux tools. On other distros, you will have to manually install them by specifying the correct extensions (.i686 and .x86_64) in your package manager.
 
-If you plan to cross-compile for an ARM-based architecture (e.g. for a RaspberryPi), you will need to ensure that you have a cross-compiler installed (preferably [[crosstool-ng|http://crosstool-ng.org]]) and that the g++ compiler for arm is available on your PATH (usually called arm-unknown-linux-gnueabi).
+If you plan to cross-compile for an ARM-based architecture (e.g. for a RaspberryPi), you will need to ensure that you have a cross-compiler installed (preferably [[crosstool-ng|http://crosstool-ng.org]]) and that the g++ compiler for ARM is available on your PATH (usually called arm-unknown-linux-gnueabi).
 
 In all cases, you must first ensure that both the 32- and 64-bit (and optionally ARM) versions of the following tools are installed on your Linux system:
 
