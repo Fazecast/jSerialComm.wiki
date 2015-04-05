@@ -1,3 +1,7 @@
+In order to cross-compile for ARM, we recommend using the crosstool-ng tool that can be downloaded from [[here|http://crosstool-ng.org]]. Installation of this tool can be achieved via the following commands:
+
+```
+cd ~
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.20.0.tar.bz2
 tar xjf crosstool-ng-1.20.0.tar.bz2
 rm -rf crosstool-ng-1.20.0.tar.bz2
@@ -5,13 +9,17 @@ cd crosstool-ng-1.20.0
 ./configure --prefix=/usr
 make
 sudo make install
-
 cd ..
+rm -rf crosstool-ng-1.20.0
+```
+
+In order to configure this tool to build for ARM-based architectures, run the following commands from a Linux terminal:
+
+```
 mkdir arm-toolchain
 cd arm-toolchain
 ct-ng arm-unknown-linux-gnueabi
 ct-ng build
+```
 
-vim ~/.bash_profile
-Add $HOME/x-tools/arm-unknown-linux/gnueabi/bin to PATH variable
-Save and quit
+And finally, add the new toolchain to your path by adding `$HOME/x-tools/arm-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
