@@ -45,7 +45,7 @@ Change directories to **jSerialComm/src/main/cpp/Linux/**, and run the following
 
 ```
 make
-make arm (*optional, if compiling for ARM*)
+make arm (optional, if compiling for ARM)
 cd ../../../..
 gradle build
 ```
