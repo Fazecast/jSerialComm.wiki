@@ -20,10 +20,21 @@ mkdir armhf-unknown-linux-gnueabi
 cd armhf-unknown-linux-gnueabi
 ct-ng arm-unknown-linux-gnueabi
 ct-ng menuconfig:
-       - Disable compilers: gcj, fortran
-       - Target: suffix=hf
-       - Target: float=hardware
+    - Disable compilers: gcj, fortran
+    - Target: suffix=hf
+    - Target: float=hardware
 ct-ng build
 ```
 
-And finally, add the new toolchain to your path by adding `$HOME/x-tools/arm-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
+```
+cd ..
+mkdir armsf-unknown-linux-gnueabi
+cd armsf-unknown-linux-gnueabi
+ct-ng arm-unknown-linux-gnueabi
+ct-ng menuconfig:
+    - Disable compilers: gcj, fortran
+    - Target: suffix=sf
+    - Target: float=softfp
+ct-ng build
+```
+And finally, add the new toolchains to your path by adding `$HOME/x-tools/armsf-unknown-linux-gnueabi/bin` and `$HOME/x-tools/armhf-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
