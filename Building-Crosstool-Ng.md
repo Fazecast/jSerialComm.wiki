@@ -13,12 +13,16 @@ cd ..
 rm -rf crosstool-ng-1.20.0
 ```
 
-In order to configure this tool to build for ARM-based architectures, run the following commands from a Linux terminal:
+In order to configure this tool to build for ARM-based architectures, run the following commands from a Linux terminal to build the two required toolchains:
 
 ```
-mkdir arm-toolchain
-cd arm-toolchain
+mkdir armhf-unknown-linux-gnueabi
+cd armhf-unknown-linux-gnueabi
 ct-ng arm-unknown-linux-gnueabi
+ct-ng menuconfig:
+       - Disable compilers: gcj, fortran
+       - Target: suffix=hf
+       - Target: float=hardware
 ct-ng build
 ```
 
