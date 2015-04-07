@@ -13,7 +13,7 @@ cd ..
 rm -rf crosstool-ng-1.20.0
 ```
 
-In order to configure this tool to build for ARM-based architectures, run the following commands from a Linux terminal to build the two required toolchains:
+In order to configure this tool to build for ARM-based architectures, run the following commands from a Linux terminal to build the four required toolchains:
 
 ```
 mkdir armhf-unknown-linux-gnueabi
@@ -37,4 +37,29 @@ ct-ng menuconfig:
     - Target: float=softfp
 ct-ng build
 ```
+
+```
+cd ..
+mkdir armsoft-unknown-linux-gnueabi
+cd armsoft-unknown-linux-gnueabi
+ct-ng arm-unknown-linux-gnueabi
+ct-ng menuconfig:
+    - Disable compilers: gcj, fortran
+    - Target: suffix=soft
+    - Target: float=soft
+ct-ng build
+```
+
+```
+cd ..
+mkdir arm64-unknown-linux-gnueabi
+cd arm64-unknown-linux-gnueabi
+ct-ng arm-unknown-linux-gnueabi
+ct-ng menuconfig:
+    - Disable compilers: gcj, fortran
+    - Target: suffix=64
+    - Target: bits=64
+ct-ng build
+```
+
 And finally, add the new toolchains to your path by adding `$HOME/x-tools/armsf-unknown-linux-gnueabi/bin` and `$HOME/x-tools/armhf-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
