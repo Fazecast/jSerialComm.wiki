@@ -62,4 +62,4 @@ ct-ng menuconfig:
 ct-ng build
 ```
 
-And finally, add the new toolchains to your path by adding `$HOME/x-tools/armsf-unknown-linux-gnueabi/bin` and `$HOME/x-tools/armhf-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
+And finally, add the new toolchains to your path by adding `$HOME/x-tools/armsf-unknown-linux-gnueabi/bin`, `$HOME/x-tools/armhf-unknown-linux-gnueabi/bin`, `$HOME/x-tools/armsoft-unknown-linux-gnueabi/bin`, and `$HOME/x-tools/arm64-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
