@@ -21,6 +21,8 @@ cd arm-build
 ct-ng arm-unknown-linux-gnueabi
 cp -f {LINUX_SUBDIR}/jSerialComm.config .config
 ct-ng build
+cd ..
+rm -rf arm-build
 ```
 
 And finally, add the new toolchain to your path by adding `$HOME/x-tools/arm32-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
