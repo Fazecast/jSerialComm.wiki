@@ -13,7 +13,7 @@ cd ..
 rm -rf crosstool-ng-1.20.0
 ```
 
-In order to configure this tool to build for ARM-based architectures, you will need the crosstool-ng configuration file (`jSerialComm.config`) found in the `src/main/cpp/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchain:
+In order to configure this tool to build for ARM-based architectures, you will need the crosstool-ng configuration files (`jSerialComm.config` and `jSerialCommHF.config`) found in the `src/main/cpp/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
 
 ```
 mkdir arm-build
@@ -21,8 +21,13 @@ cd arm-build
 ct-ng arm-unknown-linux-gnueabi
 cp -f {LINUX_SUBDIR}/jSerialComm.config .config
 ct-ng build
+```
+
+```
+cp -f {LINUX_SUBDIR}/jSerialCommHF.config .config
+ct-ng build
 cd ..
 rm -rf arm-build
 ```
 
-And finally, add the new toolchain to your path by adding `$HOME/x-tools/arm32-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
+And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm32-unknown-linux-gnueabi/bin` and `$HOME/x-tools/arm32hf-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
