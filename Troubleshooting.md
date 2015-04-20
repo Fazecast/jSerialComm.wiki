@@ -23,7 +23,7 @@ Replace the *username* parameter with your current username. (If you are not sur
 
 By default, the Raspberry Pi does not allow non-root access to serial devices. First, make sure that you have completed all of the steps outlined in Troubleshooting Item #2. Additionally, the "physical" serial port (`/dev/ttyAMA0`) is automatically configured to be used by the Linux console. You will need to disable this setting to gain access to the port for your own use. To do this, two files must be edited using your preferred text editor (in these examples, I am using `nano`).
 
-At the terminal, enter `sudo nano /etc/inittab` and comment out (add a `#` to the beginning of the line) the last line in the file that should look similar to this: `T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100`. Save this file and quit.
+At the terminal, enter `sudo nano /etc/inittab` and comment out (add a `#` to the beginning of the line) the last line in the file that looks similar to this: `T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100`. Save this file and quit.
 
 Again at the terminal, enter `sudo nano /boot/cmdline.txt` and remove *ONLY* the following text from the file: `console=ttyAMA0,115200 kgdboc=ttyAMA0,115200`. Save this file and quit. Reboot your Raspberry Pi and all serial ports should be functional and enumerate correctly.
 
