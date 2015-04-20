@@ -1,6 +1,6 @@
 **1) Some flow control modes do not seem to be working correctly.**
 
- Some operating systems do not support all of the reported flow control modes. The following list shows which modes are supported by which OS's:
+Some operating systems do not support all of the reported flow control modes. The following list shows which modes are supported by which OS's:
 
   * *Windows*: CTS, RTS/CTS, DSR, DTR/DSR, Xon, Xoff, Xon/Xoff
   * *Mac*: RTS/CTS, Xon, Xoff, Xon/Xoff
@@ -9,7 +9,7 @@
 ----
 **2) The library does not seem to be working under my Linux distribution. The _open()_ function always returns *false*, or it prints out an error about "permission denied."**
 
- Serial port access is limited to certain users and groups in Linux. To remedy this, open a terminal and enter the following commands.  Don't worry if some of the commands fail. All of these groups may not exist on every Linux distro. (Note, this process must only be done once for each user):
+Serial port access is limited to certain users and groups in Linux. To remedy this, open a terminal and enter the following commands.  Don't worry if some of the commands fail. All of these groups may not exist on every Linux distro. (Note, this process must only be done once for each user):
 
   * `sudo usermod -a -G uucp` *username*
   * `sudo usermod -a -G dialout` *username*
@@ -19,7 +19,16 @@
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
 ----
-**3) I am a Linux user using event-based I/O with this library, and the LISTENING_EVENT_DATA_WRITTEN event never seems to trigger my callback.**
+**3) I'm using a Raspberry Pi and my serial ports are not enumerating correctly.**
+
+By default, the Raspberry Pi does not allow non-root access to serial devices. First, make sure that you have completed all of the steps outlined in Troubleshooting Item #2. Additionally, the "physical" serial port (`/dev/ttyAMA0`) is automatically configured to be used by the Linux console. You will need to disable this setting to gain access to the port for your own use. To do this, two files must be edited using your preferred text editor (in these examples, I am using `nano`).
+
+At the terminal, enter `sudo nano /etc/inittab` and comment out (add a `#` to the beginning of the line) the last line in the file that should look similar to this: `T0:23:respawn:/sbin/getty -L ttyAMA0 115200 vt100`. Save this file and quit.
+
+Again at the terminal, enter `sudo nano /boot/cmdline.txt` and remove *ONLY* the following text from the file: `console=ttyAMA0,115200 kgdboc=ttyAMA0,115200`. Save this file and quit. Reboot your Raspberry Pi and all serial ports should be functional and enumerate correctly.
+
+----
+**4) I am a Linux user using event-based I/O with this library, and the LISTENING_EVENT_DATA_WRITTEN event never seems to trigger my callback.**
 
 This is not a bug, but rather a limitation of the Linux operating system. All read-based listening events should operate correctly; however, the operating system does not provide feedback about the success or failure of a write operation.
 
