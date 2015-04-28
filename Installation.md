@@ -6,7 +6,11 @@ To access the contents of the library in your project, make sure to `import com.
 SerialPort.getCommPorts()
 ```
 
-This will return an array of `SerialPort` objects through which you can iterate. See the Javadoc files under [[Javadoc Library Reference|http://fazecast.github.io/jSerialComm/javadoc/]] for a complete overview of this library and its methods.
+This will return an array of `SerialPort` objects through which you can iterate. See the Javadoc files under [[Javadoc Library Reference|http://fazecast.github.io/jSerialComm/javadoc/]] for a complete overview of this library and its methods. Alternately, if you already know the port descriptor of the port you wish to use (e.g., "/dev/ttyS0" or "COM3"), you can create a `SerialPort` object using the following static method:
+
+```
+SerialPort.getCommPort(String portDescriptor)
+```
 
 *Note for Linux users:* Serial port access is limited to certain users and groups in Linux. To enable user access, you must open a terminal and enter the following commands before *jSerialComm* will be able to access the ports on your system. Don't worry if some of the commands fail. All of these groups may not exist on every Linux distro. (Note, this process must only be done once for each user):
 
