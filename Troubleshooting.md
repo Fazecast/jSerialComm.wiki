@@ -33,3 +33,8 @@ Again at the terminal, enter `sudo nano /boot/cmdline.txt` and remove *ONLY* the
 This is not a bug, but rather a limitation of the Linux operating system. All read-based listening events should operate correctly; however, the operating system does not provide feedback about the success or failure of a write operation.
 
 ----
+**5) When I attempt to open a serial port on my Mac system, the library seems to hang on the open() call.**
+
+Mac OS X has separated out their serial port functionality for a single device into two separate file descriptors. The first descriptor is called the *callout* file, denoted by `/dev/cu.[*]`, and this file is used when you want to initiate a connection to your remote serial device. The second descriptor is a *callin* file, denoted by `/dev/tty.[*]`, and this file is useful when you want to use the serial port to wait for incoming connections only.  In other words, the /dev/tty.[*] file will only successfully open when a remote device initiates a serial connection to your computer.
+
+In almost all cases, the port descriptor you want to use is `/dev/cu.[*]`. Try selecting the SerialPort associated with this file and your open() call should return successfully.
