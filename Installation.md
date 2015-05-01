@@ -30,7 +30,7 @@ Instead of manually copying the *jSerialComm.jar* file into your own project, yo
 
 ```
 <dependency>
-	<groupId>com.fazecast.jSerialComm</groupId>
+	<groupId>com.fazecast</groupId>
 	<artifactId>jSerialComm</artifactId>
 	<version>1.2.2</version>
 </dependency>
@@ -39,37 +39,37 @@ Instead of manually copying the *jSerialComm.jar* file into your own project, yo
 #####*<u>Ivy</u>*#####
 
 ```
-<dependency org="com.fazecast.jSerialComm" name="jSerialComm" rev="1.2.2"/>
+<dependency org="com.fazecast" name="jSerialComm" rev="1.2.2"/>
 ```
 
 #####*<u>Grape</u>*#####
 
 ```
 @Grapes(
-	@Grab(group='com.fazecast.jSerialComm', module='jSerialComm', version='1.2.2')
+	@Grab(group='com.fazecast', module='jSerialComm', version='1.2.2')
 )
 ```
 
 #####*<u>Gradle</u>*#####
 
 ```
-'com.fazecast.jSerialComm:jSerialComm:1.2.2'
+'com.fazecast:jSerialComm:1.2.2'
 ```
 
 #####*<u>Buildr</u>*#####
 
 ```
-'com.fazecast.jSerialComm:jSerialComm:jar:1.2.2'
+'com.fazecast:jSerialComm:jar:1.2.2'
 ```
 
 #####*<u>SBT</u>*#####
 
 ```
-libraryDependencies += "com.fazecast.jSerialComm" % "jSerialComm" % "1.2.2"
+libraryDependencies += "com.fazecast" % "jSerialComm" % "1.2.2"
 ```
 
 #####*<u>Leiningen</u>*#####
 
 ```
-[com.fazecast.jSerialComm/jSerialComm "1.2.2"]
+[com.fazecast/jSerialComm "1.2.2"]
 ```
