@@ -38,3 +38,13 @@ This is not a bug, but rather a limitation of the Linux operating system. All re
 Mac OS X has separated out their serial port functionality for a single device into two separate file descriptors. The first descriptor is called the *callout* file, denoted by `/dev/cu.[*]`, and this file is used when you want to initiate a connection to your remote serial device. The second descriptor is a *callin* file, denoted by `/dev/tty.[*]`, and this file is useful when you want to use the serial port to wait for incoming connections only.  In other words, the /dev/tty.[*] file will only successfully open when a remote device initiates a serial connection to your computer.
 
 In almost all cases, the port descriptor you wish to use is `/dev/cu.[*]`. Try selecting the SerialPort associated with this file, and your open() call should return successfully.
+
+----
+**6) Write timeouts do not appear to be working on my system.**
+
+Write timeouts are only available on Windows-based systems. This is an operating system limitation in which there is no system-level functionality to set write timeouts on other operating systems.
+
+----
+**7) Read timeouts do not seem to exactly correspond to the values to which I set them on my Linux system.**
+
+A limitation of the Linux operating system is that it only allows deci-second granularity for serial port timeouts. As such, your millisecond timeout value will be rounded to the nearest decisecond on Linux. To ensure consistent performance across multiple platforms, it is advisable that you set your timeout values to be multiples of 100.
