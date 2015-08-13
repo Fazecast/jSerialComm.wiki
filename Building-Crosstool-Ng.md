@@ -13,7 +13,7 @@ cd ..
 rm -rf crosstool-ng-1.20.0
 ```
 
-In order to configure this tool to build for ARM-based architectures, you will need the crosstool-ng configuration files (`jSerialComm.config` and `jSerialCommHF.config`) found in the `src/main/cpp/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
+In order to configure this tool to build for ARM-based architectures, you will need the crosstool-ng configuration files (`jSerialComm.config` and `jSerialCommHF.config`) found in the `src/main/c/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
 
 ```
 mkdir arm-build
