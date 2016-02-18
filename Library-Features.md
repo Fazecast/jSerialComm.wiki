@@ -4,6 +4,7 @@ This java library provides a platform-independent way to access standard serial 
   * Very lightweight and efficient implementation
   * Enumerates all available serial ports on a machine
   * Returns both a system port description and a friendly device description
+  * User-specifiable port descriptors including symbolic links
   * Configurable ports according to baud rate, data bits, stop bits, and parity
   * Configurable port timeouts (blocking and non-blocking) for both reading and writing
   * Configurable flow control parameters for the serial port (CTS, RTS/CTS, DSR, DTR/DSR, XOn/XOff)
