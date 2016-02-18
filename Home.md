@@ -1,6 +1,6 @@
 ![](http://fazecast.github.io/jSerialComm/images/logo-with-title-black.png)
 <br />*A platform-independent serial port access library for Java*<br />
-**Current Version**: *1.3.10* ([[Download JAR file here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.3.10.jar]])
+**Current Version**: *1.3.11* ([[Download JAR file here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.3.11.jar]])
 
 ----
 ###What is jSerialComm?###
@@ -10,7 +10,7 @@
 ----
 ###How Do I Get It?###
 
-We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.3.10.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
+We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.3.11.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
 
 Finally, if you'd like to browse the source code or build the library yourself, you can do so by cloning the Git repository from this site.
 
