@@ -17,7 +17,7 @@ This java library provides a platform-independent way to access standard serial 
     * A complete fixed-length data packet has arrived
 
 ----
-####Supported Platforms####
+#### Supported Platforms ####
 
   * 32/64-bit Windows XP and later
   * 32/64-bit Mac OS X Tiger (10.4) and later
