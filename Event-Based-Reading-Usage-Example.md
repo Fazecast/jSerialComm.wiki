@@ -32,7 +32,7 @@ comPort.addDataListener(new SerialPortDataListener() {
 });
 ```
 
-##### Data Writing Successful Example #####
+#### Data Writing Successful Example ####
 
 In this case, your callback will be triggered whenever all data you have written using any of the `write()` or `writeBytes()` methods has actually been transmitted.
 
@@ -55,7 +55,7 @@ comPort.addDataListener(new SerialPortDataListener() {
 });
 ```
 
-##### Fixed-Length Data Packet Received #####
+#### Fixed-Length Data Packet Received ####
 
 In this case, your callback will be triggered whenever a set amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
