@@ -1,7 +1,7 @@
 Building this library yourself is not advised (at least not for distribution) as it requires native compilation across multiple platforms. It is recommended to simply use the pre-built *jSerialComm.jar* library in your application.  For installation instructions, please refer to the [[Installation]] wiki.
 
 ----
-####Required Tools####
+#### Required Tools ####
 
 If you do choose to build this library for your specific system, the recommended methodology is to use Gradle coupled with the Java SDK, version 1.6 (for backward compatibility). These tools can be obtained from the following locations:
 
@@ -19,7 +19,7 @@ You can then import the project into Eclipse using the built-in "Import->Existin
 Once the required tools have been installed, refer to the section corresponding to your specific Operating System for further instructions.
 
 ----
-####Linux####
+#### Linux ####
 
 To build the library on Linux, you will need both the 32- and 64-bit header files and libraries associated with the C Standard Library and GCC. On some distributions, these packages can be obtained by installing the *multilib* versions of the required Linux tools. On other distros, you will have to manually install them by specifying the correct extensions (.i686 and .x86_64) in your package manager.
 
@@ -52,7 +52,7 @@ gradle build
 The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
-####Android####
+#### Android ####
 
 Ensure that the Android NDK is installed on your system.  If it is not, it can be downloaded from the [[Android NDK Web Page|https://developer.android.com/tools/sdk/ndk/index.html]].  For these instructions, assume that the NDK is installed at {NDK_HOME}.
 
@@ -67,7 +67,7 @@ gradle build
 The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
-####Mac OS X####
+#### Mac OS X ####
 
 Ensure that Xcode is installed on your system.  If it is not, it can be downloaded via the [[App Store|http://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12]].
 
@@ -84,7 +84,7 @@ gradle build
 The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
-####Windows####
+#### Windows ####
 
 Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2010 Express) from [[here|https://www.visualstudio.com/downloads/download-visual-studio-vs]].
 
