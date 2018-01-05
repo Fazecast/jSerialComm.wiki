@@ -22,11 +22,11 @@ SerialPort.getCommPort(String portDescriptor)
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
 ----
-####Import Using an Automated Build System####
+#### Import Using an Automated Build System ####
 
 Instead of manually copying the *jSerialComm.jar* file into your own project, you can automatically add it as a dependency from the [[Maven Central Repository|http://search.maven.org/]]. Use one of the following dependency declarations depending on the build system you are using:
 
-#####*<u>Maven</u>*#####
+#####* <u>Maven</u> *#####
 
 ```
 <dependency>
