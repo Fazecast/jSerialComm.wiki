@@ -19,61 +19,61 @@ The following list indicates the modes of operation possible using this library,
 If you simply open a port without specifying any particular mode of operation, it will default to opening in [Non-Blocking Mode](#non-blocking-mode).
 
 ----
-####Non-Blocking Mode####
+#### Non-Blocking Mode ####
 
 In non-blocking mode, a call to any of the `read()` or `readBytes()` methods will return immediately with any available data. If no data is available, it will return immediately with a 0 to indicate no data.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_NONBLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_NONBLOCKING]].
 
-####Read Semi-Blocking Mode####
+#### Read Semi-Blocking Mode ####
 
 In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter has elapsed **or** at least 1 byte of data can be read.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
 
-####Read/Write Semi-Blocking Mode####
+#### Read/Write Semi-Blocking Mode ####
 
 In this mode, a call to any of the `read()`, `readBytes()`, `write()`, or `writeBytes()` methods will block until the numbers of milliseconds specified by the *newReadTimeout* or *newWriteTimeout* parameters have elapsed **or** at least 1 byte of data can be read or written.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING &#124; TIMEOUT_WRITE_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
 
-####Read Semi-Blocking/Write Full-Blocking Mode####
+#### Read Semi-Blocking/Write Full-Blocking Mode ####
 
 In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter has elapsed **or** at least 1 byte of data can be read. A call to any of the `write()` or `writeBytes()` methods will block until the number of milliseconds specified by the *newWriteTimeout* parameter has elapsed **or** the total number of requested bytes can be written.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_SEMI_BLOCKING &#124; TIMEOUT_WRITE_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_SEMI_BLOCKING]].
 
-####Read Full-Blocking Mode####
+#### Read Full-Blocking Mode ####
 
 In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter has elapsed **or** the total number of requested bytes can be read.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with a timeout mode of [[TIMEOUT_READ_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
 
-####Read Full-Blocking/Write Semi-Blocking Mode####
+#### Read Full-Blocking/Write Semi-Blocking Mode ####
 
 In this mode, a call to any of the `read()` or `readBytes()` methods will block until the number of milliseconds specified by the *newReadTimeout* parameter has elapsed **or** the total number of requested bytes can be read. A call to any of the `write()` or `writeBytes()` methods will block until the number of milliseconds specified by the *newWriteTimeout* parameter has elapsed **or** at least 1 byte of data can be written.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_BLOCKING &#124; TIMEOUT_WRITE_SEMI_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
 
-####Read/Write Full-Blocking Mode####
+#### Read/Write Full-Blocking Mode ####
 
 In this mode, a call to any of the `read()`, `readBytes()`, `write()`, or `writeBytes()` methods will block until the numbers of milliseconds specified by the *newReadTimeout* or *newWriteTimeout* parameters have elapsed **or** the total number of requested bytes can be read or written.
 
 To specify this mode of operation, you must call the [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] method with an OR'd timeout mode of [[TIMEOUT_READ_BLOCKING &#124; TIMEOUT_WRITE_BLOCKING|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#TIMEOUT_READ_BLOCKING]].
 
-####Event-Driven Callback Mode####
+#### Event-Driven Callback Mode ####
 
 In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. Note that none of the timeouts you may have specified in an earlier call to [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] will be adhered to in this mode.
 
 The events you can listen for are:
 
-#####*For Data Availability*#####
+##### *For Data Availability* #####
 
 In this case, your callback will be triggered whenever there is **any** data available to be read over the serial port. Once your callback is triggered, you can optionally call [[bytesAvailable()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#bytesAvailable--]] to determine how much data is available to read, and you actually read the data using any of the `read()` or `readBytes()` methods.
 
 To specify this mode of operation, you simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]] to enable this mode. Please refer to [[this|Event Based Reading Usage Example]] usage wiki for an example of how to use this functionality.
 
-#####*For Write Status*#####
+##### *For Write Status* #####
 
 In this case, your callback will be triggered whenever all data you have written using any of the `write()` or `writeBytes()` methods has actually been transmitted.
 
@@ -81,7 +81,7 @@ Note that this mode of operation is only functional on Windows operating systems
 
 To specify this mode of operation, you simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]] to enable this mode.
 
-#####*For Full Packet Data Reception*#####
+##### *For Full Packet Data Reception* #####
 
 In this case, your callback will be triggered whenever a set amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
