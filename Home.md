@@ -8,14 +8,14 @@
 *jSerialComm* is a Java library designed to provide a platform-independent way to access standard serial ports without requiring external libraries, native code, or any other tools. It is meant as an alternative to RxTx and the (deprecated) Java Communications API, with increased ease-of-use, an enhanced support for timeouts, and the ability to open multiple ports simultaneously.
 
 ----
-###How Do I Get It?###
+### How Do I Get It? ###
 
 We recommend downloading the fully pre-built *jSerialComm* library from [[here|http://fazecast.github.io/jSerialComm/binaries/jSerialComm-1.3.11.jar]] for use in your own Java-based projects. If you use an automated build system, you can also obtain the library from the Maven Central Repository using one of the methods described on the [[Installation]] wiki page.
 
 Finally, if you'd like to browse the source code or build the library yourself, you can do so by cloning the Git repository from this site.
 
 ----
-###How Can I Get Involved?###
+### How Can I Get Involved? ###
 
 This project is under active development, so check this page and the Wiki for up-to-date information about its current functionality and implementation status. If you like or appreciate this project and would like to make a donation, please use the button below. All help is GREATLY appreciated!
 
