@@ -2,15 +2,15 @@ In order to cross-compile for ARM, we recommend using the crosstool-ng tool that
 
 ```
 cd ~
-wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.20.0.tar.bz2
-tar xjf crosstool-ng-1.20.0.tar.bz2
-rm -rf crosstool-ng-1.20.0.tar.bz2
-cd crosstool-ng-1.20.0
+wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.23.0.tar.bz2
+tar xjf crosstool-ng-1.23.0.tar.bz2
+rm -rf crosstool-ng-1.23.0.tar.bz2
+cd crosstool-ng-1.23.0.tar.bz2
 ./configure --prefix=/usr
 make
 sudo make install
 cd ..
-rm -rf crosstool-ng-1.20.0
+rm -rf crosstool-ng-1.23.0.tar.bz2
 ```
 
 In order to configure this tool to build for ARM-based architectures, you will need the crosstool-ng configuration files (`jSerialComm.config` and `jSerialCommHF.config`) found in the `src/main/c/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
