@@ -5,7 +5,7 @@ cd ~
 wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.23.0.tar.bz2
 tar xjf crosstool-ng-1.23.0.tar.bz2
 rm -rf crosstool-ng-1.23.0.tar.bz2
-cd crosstool-ng-1.23.0.tar.bz2
+cd crosstool-ng-1.23.0
 ./configure --prefix=/usr
 make
 sudo make install
