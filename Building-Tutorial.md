@@ -90,7 +90,7 @@ Ensure that the Visual Studio C++ Compiler is installed on your system.  If it i
 
 Open a command prompt (`Run->'cmd'`) and change to the following project directory:  **jSerialComm\src\main\c\Windows\**
 
-On Windows, the Visual Studio Compiler must be configured to build either 32- or 64-bit binaries but never both at the same time.  Therefore, you will have to build binaries for the two architectures separately. For the following commands, {VC_DIRECTORY} is the installation directory of your Visual Studio C++ Compiler (for example: *C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC*). Run the following commands in order:
+On Windows, the Visual Studio Compiler must be configured to build either 32- or 64-bit binaries but never both at the same time.  Therefore, you will have to build binaries for the two architectures separately. For the following commands, {VC_DIRECTORY} is the installation directory of your Visual Studio C++ Compiler (for example: *C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC* or *C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build*). Run the following commands in order:
 
 ```
 {VC_DIRECTORY}\vcvarsall.bat x64
