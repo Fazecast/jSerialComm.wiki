@@ -48,3 +48,8 @@ Write timeouts are only available on Windows-based systems. This is an operating
 **7) Read timeouts do not seem to exactly correspond to the values to which I set them on my Linux system.**
 
 A limitation of the Linux operating system is that it only allows deci-second granularity for serial port timeouts. As such, your millisecond timeout value will be rounded to the nearest decisecond on Linux. To ensure consistent performance across multiple platforms, it is advisable that you set your timeout values to be multiples of 100.
+
+----
+**8) My Android Studio project complains about the presence of a module-info.class file in this library.**
+
+At the moment, Android Studio has not been updated to ignore Java features which it doesn't support (namely some newer Java 9+ functionality), even if those features are not necessary for proper library usage. As a workaround, your gradle.build file can be edited according to the instructions in [Issue 128](https://github.com/Fazecast/jSerialComm/issues/128) to enable you to successfully use the library in your projects.
