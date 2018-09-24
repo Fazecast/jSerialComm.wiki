@@ -53,3 +53,8 @@ A limitation of the Linux operating system is that it only allows deci-second gr
 **8) My Android Studio project complains about the presence of a module-info.class file in this library.**
 
 At the moment, Android Studio has not been updated to ignore Java features which it doesn't support (namely some newer Java 9+ functionality), even if those features are not necessary for proper library usage. As a workaround, your gradle.build file can be edited according to the instructions in [Issue 128](https://github.com/Fazecast/jSerialComm/issues/128) to enable you to successfully use the library in your projects.
+
+----
+**9) I am using a custom ARM-based CPU in my project, and the library does not auto-detect the correct architecture.**
+
+On some very few systems which use custom CPUs and/or have extremely restrictive permissions, the library will be unable to determine that the underlying system architecture is ARM-based. In this case, you can force the library to disable its auto-detect functionality and instead directly specify the architecture using the Java `os.arch_full` system property. Acceptable values for this property are currently one of: `armv5, armv6, armv6-hf, armv7, armv7-hf, armv8_32, armv8_64, x86, x86_64`.
