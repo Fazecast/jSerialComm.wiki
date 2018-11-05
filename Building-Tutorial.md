@@ -52,6 +52,30 @@ gradle build
 The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
 
 ----
+#### Solaris ####
+
+Solaris support requires the presence of two Linux-based Sun cross-compilers: one for x86, and one for the Sparc hardware architecture. If you do not have these cross-compilers installed, instructions for creating them can be found [[here|Building Solaris Cross-Compilers]].
+
+As with the Linux target compilation instructions, you must ensure that the JDK_HOME environment variable has been set for the 1.6 version of your Java SDK. The correct directory can usually be found by entering the following command:  
+
+`readlink -f /usr/bin/java`
+
+Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion using the 'export' command. For example, if 'readlink' produced "/usr/lib/jvm/java-6-jdk/jre/bin/java" as an output, the export command would look like:
+
+`export JDK_HOME=/usr/lib/jvm/java-6-jdk`
+
+Change directories to **jSerialComm/src/main/c/Solaris/**, and run the following commands in order:
+
+```
+make
+make sparc
+cd ../../../..
+gradle build
+```
+
+The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
+
+----
 #### Android ####
 
 Ensure that the Android NDK is installed on your system.  If it is not, it can be downloaded from the [[Android NDK Web Page|https://developer.android.com/tools/sdk/ndk/index.html]].  For these instructions, assume that the NDK is installed at {NDK_HOME}.
