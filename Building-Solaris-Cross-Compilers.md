@@ -37,3 +37,14 @@ make all-gcc all-target-libgcc
 make install-gcc install-target-libgcc
 cd .. && rm -rf build-gcc
 ```
+
+Repeat the previous steps to build the Solaris cross-compiler for the Sparc system architecture, like so:
+
+```
+export TARGET=sparc-sun-solaris2.10
+export PREFIX="$HOME/x-tools/$TARGET"
+export SYSROOT="$PREFIX/sysroot"
+export PATH="$PREFIX/bin:$PATH"
+```
+
+Continue by building the binutils package followed by GCC. At this point, you should have both working cross-compilers installed to `~/x-tools/$TARGET/bin`.
