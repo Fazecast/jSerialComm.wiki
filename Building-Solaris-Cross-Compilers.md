@@ -8,4 +8,4 @@ tar xvhf ../buildcc/SolarisSystemHeaders.tgz
 cd ~/buildcc
 ```
 
-_Please Note: If you are obtaining the Solaris system headers directly from the Solaris Installation DVDs instead of the provided tarball, you will need to manually extract the contents of `SUNWhea` and `SUNWarc` to `~/x-tools/$TARGET/sysroot` for both architectures. Additionally, you will need to extract the various versions of `libc.so.1` from `SUNWcslr` to `~/x-tools/$TARGET/sysroot/lib` and create symlinks to them in `~/x-tools/$TARGET/sysroot/usr/lib`._
+_Please Note: If you are obtaining the Solaris system headers directly from the Solaris Installation DVDs instead of the provided tarball, you will need to manually extract the contents of `SUNWhea` and `SUNWarc` to `~/x-tools/$TARGET/sysroot` for both architectures. Additionally, you will need to extract the various versions of `libc.so.1` from `SUNWcslr` to `~/x-tools/$TARGET/sysroot/lib` and create symlinks to them as `libc.so` in `~/x-tools/$TARGET/sysroot/usr/lib`._
