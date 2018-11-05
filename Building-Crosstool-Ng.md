@@ -36,4 +36,4 @@ cd ..
 rm -rf arm-build
 ```
 
-And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm32-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm32hf-unknown-linux-gnueabi/bin`, and `$HOME/x-tools/aarch64-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` file.
+And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm32-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm32hf-unknown-linux-gnueabi/bin`, and `$HOME/x-tools/aarch64-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` of `~/.bashrc` file.
