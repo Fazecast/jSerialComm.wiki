@@ -1,3 +1,3 @@
 In order to build for the Solaris Operating System, you will need one Linux-based cross-compiler for the x86_64 hardware architecture and one for all Sparc-based architectures. This page will provide instructions on how to create the required cross-compilers using a Linux distribution as the host.
 
-Before starting, you will need to obtain the Solaris system header files for both architectures, either from [[here|d]] or from the Solaris 10 Installation DVDs.
+Before starting, you will need to obtain the Solaris system header files for both architectures, either from [[here|http://fazecast.github.io/jSerialComm/external/SolarisSystemHeaders.tgz]] or from the Solaris 10 Installation DVDs.
