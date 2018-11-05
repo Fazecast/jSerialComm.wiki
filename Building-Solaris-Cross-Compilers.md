@@ -47,4 +47,4 @@ export SYSROOT="$PREFIX/sysroot"
 export PATH="$PREFIX/bin:$PATH"
 ```
 
-Continue by building the binutils package followed by GCC. At this point, both working cross-compilers should be installed in `~/x-tools/$TARGET/bin`. Add the new toolchains to your path by adding `$HOME/x-tools/x86_64-sun-solaris2.10/bin` and `$HOME/x-tools/sparc-sun-solaris2.10/bin` to your $PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
+Continue by building the binutils package followed by GCC. At this point, both working cross-compilers should be fully installed in `~/x-tools/$TARGET/bin`. Add the new toolchains to your path by adding `$HOME/x-tools/x86_64-sun-solaris2.10/bin` and `$HOME/x-tools/sparc-sun-solaris2.10/bin` to your $PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
