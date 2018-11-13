@@ -40,10 +40,10 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion
 
 `export JDK_HOME=/usr/lib/jvm/java-6-jdk`
 
-Change directories to **jSerialComm/src/main/c/Linux/**, and run the following commands in order:
+Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
-make
+make linux
 make arm (optional, if compiling for ARM)
 cd ../../../..
 gradle build
@@ -64,11 +64,10 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion
 
 `export JDK_HOME=/usr/lib/jvm/java-6-jdk`
 
-Change directories to **jSerialComm/src/main/c/Solaris/**, and run the following commands in order:
+Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
-make
-make sparc
+make solaris
 cd ../../../..
 gradle build
 ```
@@ -97,10 +96,10 @@ Ensure that Xcode is installed on your system.  If it is not, it can be download
 
 You must also make sure that the Xcode Command Line Tools are installed. This can be done by entering the following command in a terminal:  ```xcode-select --install```
 
-Change directories to **jSerialComm/src/main/c/OSX/**, and run the following commands in order:
+Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
-make
+make osx
 cd ../../../..
 gradle build
 ```
