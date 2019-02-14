@@ -1,1 +1,1 @@
-Copyright &#169; 2012-2018 Fazecast, Inc. All rights reserved.
+Copyright &#169; 2012-2019 Fazecast, Inc. All rights reserved.
