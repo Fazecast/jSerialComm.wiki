@@ -7,6 +7,8 @@ The events you can listen for are:
   * Data Available for Reading ([[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]])
   * Data Writing Successful ([[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]])
   * Data Bytes Received ([[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]])
+  * Fixed-Length Data Packet Received
+  * Delimited String-Based Message Received
 
 #### Data Available for Reading Example ####
 
@@ -134,7 +136,7 @@ private final class MessageListener implements SerialPortMessageListener
    public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
 
    @Override
-   public int getMessageDelimiter() { return "\n"; }
+   public String getMessageDelimiter() { return "\n"; }
 
    @Override
    public void serialEvent(SerialPortEvent event)
