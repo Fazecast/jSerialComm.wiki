@@ -16,6 +16,7 @@ This java library provides a platform-independent way to access standard serial 
     * New data is available for reading
     * All data has been successfully written
     * A complete fixed-length data packet has arrived
+    * A delimited string-based message has been received
 
 ----
 #### Supported Platforms ####
