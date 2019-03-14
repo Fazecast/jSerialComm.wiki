@@ -55,9 +55,33 @@ comPort.addDataListener(new SerialPortDataListener() {
 });
 ```
 
+#### Data Bytes Received Example ####
+
+In this case, your callback will be triggered whenever some amount of data has actually been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
+
+The following example shows one way to use this event trigger:
+
+```
+SerialPort comPort = SerialPort.getCommPorts()[0];
+comPort.openPort();
+comPort.addDataListener(new SerialPortDataListener() {
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      byte[] newData = event.getReceivedData();
+      System.out.println("Received data of size: " + newData.length);
+      for (int i = 0; i < newData.length; ++i)
+         System.out.print((char)newData[i]);
+      System.out.println("\n");
+   }
+});
+```
+
 #### Fixed-Length Data Packet Received ####
 
-In this case, your callback will be triggered whenever a set amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
+In this case, your callback will be triggered whenever a set fixed amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
 *Note* that in this case, you must implement the [[SerialPortPacketListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
 
@@ -88,6 +112,43 @@ static public void main(String[] args)
    SerialPort comPort = SerialPort.getCommPorts()[0];
    comPort.openPort();
    PacketListener listener = new PacketListener();
+   comPort.addDataListener(listener);
+   try { Thread.sleep(5000); } catch (Exception e) { e.printStackTrace(); }
+   comPort.removeDataListener();
+   comPort.closePort();
+}
+```
+
+#### Delimited String-Based Message Received ####
+
+In this case, your callback will be triggered whenever a string-based message has been received based on a custom delimiter that you specify. The raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
+
+*Note* that in this case, you must implement the [[SerialPortMessageListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortMessageListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
+
+The following example shows one way to use this event trigger. Notice that in this example, we actually define a qualified listener class instead of passing in an anonymous one as in the previous examples. Either method is fine, and both are shown simply for illustrative purposes:
+
+```
+private final class MessageListener implements SerialPortMessageListener
+{
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
+
+   @Override
+   public int getMessageDelimiter() { return "\n"; }
+
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      String newMessage = new String(event.getReceivedData());
+      System.out.println("Received the following message: " + newMessage);
+   }
+}
+
+static public void main(String[] args)
+{
+   SerialPort comPort = SerialPort.getCommPorts()[0];
+   comPort.openPort();
+   MessageListener listener = new MessageListener();
    comPort.addDataListener(listener);
    try { Thread.sleep(5000); } catch (Exception e) { e.printStackTrace(); }
    comPort.removeDataListener();
