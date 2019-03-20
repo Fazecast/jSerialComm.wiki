@@ -6,7 +6,7 @@ The events you can listen for are:
   * Data Writing Successful ([[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]])
   * Data Bytes Received ([[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]])
   * Fixed-Length Data Packet Received
-  * Delimited String-Based Message Received
+  * Byte- or Multibyte-Delimited Message Received
 
 #### Data Available for Reading Example ####
 
@@ -119,9 +119,9 @@ static public void main(String[] args)
 }
 ```
 
-#### Delimited String-Based Message Received ####
+#### Byte- or Multibyte-Delimited Message Received ####
 
-In this case, your callback will be triggered whenever a string-based message has been received based on a custom delimiter that you specify. The raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
+In this case, your callback will be triggered whenever a message has been received based on a custom delimiter that you specify. This delimiter can contain one or more consecutive bytes and can indicate either the beginning or the end of a data packet. The raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
 *Note* that in this case, you must implement the [[SerialPortMessageListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortMessageListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
 
@@ -134,13 +134,16 @@ private final class MessageListener implements SerialPortMessageListener
    public int getListeningEvents() { return SerialPort.LISTENING_EVENT_DATA_RECEIVED; }
 
    @Override
-   public String getMessageDelimiter() { return "\n"; }
+   public byte[] getMessageDelimiter() { return new byte[] { (byte)0x0B, (byte)0x65 }; }
+
+   @Override
+   public boolean delimiterIndicatesEndOfMessage() { return true; }
 
    @Override
    public void serialEvent(SerialPortEvent event)
    {
-      String newMessage = new String(event.getReceivedData());
-      System.out.println("Received the following message: " + newMessage);
+      byte[] delimitedMessage = event.getReceivedData();
+      System.out.println("Received the following delimited message: " + delimitedMessage);
    }
 }
 
