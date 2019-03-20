@@ -11,6 +11,7 @@ The following list indicates the modes of operation possible using this library,
     * [For Data Availability](#for-data-availability)
     * [For Write Status](#for-write-status)
     * [For Full Packet Data Reception](#for-full-packet-data-reception)
+    * [For Delimited Packet Reception](#for-delimited-packet-reception)
 
 ***Note** that no matter what mode you choose*, if you specify a read timeout and no data is available for reading before that timeout expires, any pending calls to a `read()` or `readBytes()` method will throw a [[SerialPortTimeoutException|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortTimeoutException.html]].
 
@@ -49,9 +50,7 @@ To specify this mode of operation, you must call the [[setComPortTimeouts()|http
 
 #### Event-Driven Callback Mode ####
 
-In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. Note that none of the timeouts you may have specified in an earlier call to [[setComPortTimeouts()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#setComPortTimeouts-int-int-int-]] will be adhered to in this mode.
-
-The events you can listen for are:
+In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. The events you can listen for are:
 
 ##### *For Data Availability* #####
 
@@ -67,7 +66,7 @@ Note that this mode of operation is only functional on Windows operating systems
 
 To specify this mode of operation, you simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]] to enable this mode.
 
-##### *For Delimited String-Based Message Reception* #####
+##### *For Delimited Packet Reception* #####
 
 In this case, your callback will be triggered whenever a delimiter character is received on the serial line according to your specification. This is particularly useful when you are transmitting only textual, string-based messages with a known delimiter at the end of each message.
 
