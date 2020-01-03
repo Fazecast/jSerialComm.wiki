@@ -56,10 +56,16 @@ Instead of manually copying the *jSerialComm.jar* file into your own project, yo
 'com.fazecast:jSerialComm:[2.0.0,3.0.0)'
 ```
 
+##### *<u>Gradle (.kts)</u>* #####
+
+```
+compile("com.fazecast:jSerialComm:[2.0.0,3.0.0)")
+```
+
 ##### *<u>Buildr</u>* #####
 
 ```
-'com.fazecast:jSerialComm:jar:[2.0.0,3.0.0)'
+compile.with 'com.fazecast:jSerialComm:jar:[2.0.0,3.0.0)'
 ```
 
 ##### *<u>SBT</u>* #####
