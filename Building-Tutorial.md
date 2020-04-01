@@ -79,7 +79,7 @@ The resulting *jSerialComm* library can be found in the project directory **jSer
 
 Ensure that the Android NDK is installed on your system.  If it is not, it can be downloaded from the [[Android NDK Web Page|https://developer.android.com/tools/sdk/ndk/index.html]].  For these instructions, assume that the NDK is installed at {NDK_HOME}.
 
-Change directories to **jSerialComm/src/main/c/Android/**, and run the following commands in order:
+Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
 {NDK_HOME}/ndk-build
