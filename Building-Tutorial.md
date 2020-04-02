@@ -5,7 +5,8 @@ Building this library yourself is not advised (at least not for distribution) as
 
 If you do choose to build this library for your specific system, the recommended methodology is to use Gradle coupled with the Java SDK, version 1.6 (for backward compatibility). These tools can be obtained from the following locations:
 
-  * [[The Java SDK (JDK), version 1.6|http://www.oracle.com/technetwork/java/archive-139210.html]]
+  * [[The Java SDK (JDK), version 1.6|https://www.oracle.com/java/technologies/javase-java-archive-javase6-downloads.html]]
+  * [[The Java SDK (JDK), version 9.0.4|https://www.oracle.com/java/technologies/javase/javase9-archive-downloads.html]]
   * [[Gradle|https://gradle.org/]]
 
 Please note that there may be alternate methods of obtaining the Java JDK based on your operating system (especially certain Linux distributions).
