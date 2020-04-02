@@ -33,13 +33,13 @@ In all cases, you must first ensure that both the 32- and 64-bit (and optionally
   * glibc (development version)
   * kernel-headers (or linux-headers)
 
-Ensure that the JDK_HOME environment variable has been set for the 1.6 version of your Java SDK. The correct directory can usually be found by entering the following command:  
+Ensure that the JDK_HOME environment variable has been set for the 9.0.4 version of your Java SDK. The correct directory can usually be found by entering the following command:  
 
 `readlink -f /usr/bin/java`
 
-Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion using the 'export' command. For example, if 'readlink' produced "/usr/lib/jvm/java-6-jdk/jre/bin/java" as an output, the export command would look like:
+Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion using the 'export' command. For example, if 'readlink' produced "/usr/lib/jvm/java-9.0.4/jre/bin/java" as an output, the export command would look like:
 
-`export JDK_HOME=/usr/lib/jvm/java-6-jdk`
+`export JDK_HOME=/usr/lib/jvm/java-9.0.4`
 
 Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
@@ -57,13 +57,13 @@ The resulting *jSerialComm* library can be found in the project directory **jSer
 
 Solaris support requires the presence of two Linux-based Sun cross-compilers: one for x86, and one for the Sparc hardware architecture. If you do not have these cross-compilers installed, instructions for creating them can be found [[here|Building Solaris Cross-Compilers]].
 
-As with the Linux target compilation instructions, you must ensure that the JDK_HOME environment variable has been set for the 1.6 version of your Java SDK. The correct directory can usually be found by entering the following command:  
+As with the Linux target compilation instructions, you must ensure that the JDK_HOME environment variable has been set for the 9.0.4 version of your Java SDK. The correct directory can usually be found by entering the following command:  
 
 `readlink -f /usr/bin/java`
 
-Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion using the 'export' command. For example, if 'readlink' produced "/usr/lib/jvm/java-6-jdk/jre/bin/java" as an output, the export command would look like:
+Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion using the 'export' command. For example, if 'readlink' produced "/usr/lib/jvm/java-9.0.4/jre/bin/java" as an output, the export command would look like:
 
-`export JDK_HOME=/usr/lib/jvm/java-6-jdk`
+`export JDK_HOME=/usr/lib/jvm/java-9.0.4`
 
 Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
