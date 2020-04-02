@@ -110,7 +110,7 @@ The resulting *jSerialComm* library can be found in the project directory **jSer
 ----
 #### Windows ####
 
-Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2010 Express) from [[here|https://www.visualstudio.com/downloads/download-visual-studio-vs]].
+Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2019 Community) from [[here|https://www.visualstudio.com/downloads/download-visual-studio-vs]].
 
 Open a command prompt (`Run->'cmd'`) and change to the following project directory:  **jSerialComm\src\main\c\Windows\**
 
