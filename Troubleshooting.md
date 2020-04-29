@@ -58,3 +58,31 @@ At the moment, Android Studio has not been updated to ignore Java features which
 **9) I am using a custom ARM-based CPU in my project, and the library does not auto-detect the correct architecture.**
 
 On some very few systems which use custom CPUs and/or have extremely restrictive permissions, the library will be unable to determine that the underlying system architecture is ARM-based. In this case, you can force the library to disable its auto-detect functionality and instead directly specify the architecture using the Java `os.arch_full` system property. Acceptable values for this property are currently one of: `armv5, armv6, armv6-hf, armv7, armv7-hf, armv8_32, armv8_64, x86, x86_64`.
+
+----
+**10) I am encountering issues when attempting to use or manipulate a `SerialPort` instance.**
+
+It is important to note that you will need to keep track of your own `SerialPort` instance throughout your application code. The `SerialPort.getCommPorts()` method attempts to re-enumerate all available serial ports every time it is called, so the returned array is not guaranteed to be in the same order, contain the same ports, or contain `SerialPort` objects that have been initialized for your particular port instance.
+
+The correct way to use a `SerialPort` instance is:
+
+```
+SerialPort port = SerialPort.getCommPorts()[0];
+port.openPort();
+// Work with port
+...
+// Somewhere else in your code:
+port.closePort();
+```
+
+Do **NOT** do the following:
+
+```
+SerialPort port = SerialPort.getCommPorts()[0];
+port.openPort();
+// Work with port
+...
+// Somewhere else in your code:
+SerialPort port = SerialPort.getCommPorts()[0];
+port.closePort();
+```
