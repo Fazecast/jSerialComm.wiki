@@ -46,6 +46,7 @@ Change directories to **jSerialComm/src/main/c/Posix/**, and run the following c
 ```
 make linux
 make arm (optional, if compiling for ARM)
+make powerpc (optional, if compiling for PowerPC)
 cd ../../../..
 gradle build
 ```
