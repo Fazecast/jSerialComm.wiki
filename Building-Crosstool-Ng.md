@@ -48,4 +48,4 @@ cd ..
 rm -rf powerpc-build
 ```
 
-And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnueabi/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnueabi/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
+And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
