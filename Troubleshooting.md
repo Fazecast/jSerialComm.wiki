@@ -57,7 +57,7 @@ At the moment, Android Studio has not been updated to ignore Java features which
 ----
 **9) I am using a custom ARM-based CPU in my project, and the library does not auto-detect the correct architecture.**
 
-On some very few systems which use custom CPUs and/or have extremely restrictive permissions, the library will be unable to determine that the underlying system architecture is ARM-based. In this case, you can force the library to disable its auto-detect functionality and instead directly specify the architecture using the Java `os.arch_full` system property. Acceptable values for this property are currently one of: `armv5, armv6, armv6-hf, armv7, armv7-hf, armv8_32, armv8_64, x86, x86_64`.
+On some very few systems which use custom CPUs and/or have extremely restrictive permissions, the library will be unable to determine that the underlying system architecture is ARM-based. In this case, you can force the library to disable its auto-detect functionality and instead directly specify the architecture using the Java `os.arch_full` system property. Acceptable values for this property are currently one of: `armv5, armv6, armv6-hf, armv7, armv7-hf, armv8_32, armv8_64, ppc64le, x86, x86_64`.
 
 ----
 **10) I am encountering issues when attempting to use or manipulate a `SerialPort` instance.**
