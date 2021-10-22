@@ -69,7 +69,7 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/..." portion
 Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
-gmake solaris
+make solaris
 cd ../../../..
 gradle build
 ```
