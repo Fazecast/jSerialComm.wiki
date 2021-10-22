@@ -86,3 +86,12 @@ port.openPort();
 SerialPort port = SerialPort.getCommPorts()[0];
 port.closePort();
 ```
+
+----
+**11) I am trying to use the library on a computer which does not allow access to the local temp folder.**
+
+It is possible to change the location of the temp folder by inserting the following line in your Java application somewhere before the first use of the jSerialComm library:
+
+```System.setProperty("java.io.tmpdir", "/a/folder/where/execution/is/allowed")```
+
+When doing this, make sure that the folder you specify already exists and has the correct permissions set to allow execution of a shared library.
