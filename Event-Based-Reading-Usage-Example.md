@@ -59,6 +59,8 @@ comPort.addDataListener(new SerialPortDataListener() {
 
 In this case, your callback will be triggered whenever some amount of data has actually been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
+If your data listener is listening for both the [[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]] and the [[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]] event types, the `LISTENING_EVENT_DATA_RECEIVED` trigger will take precedence, and the [[serialEvent(SerialPortEvent event)|https://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#serialEvent-com.fazecast.jSerialComm.SerialPortEvent-]] callback will never get called with an [[event.getEventType()|https://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortEvent.html#getEventType--]] value of `LISTENING_EVENT_DATA_AVAILABLE`.
+
 The following example shows one way to use this event trigger:
 
 ```
