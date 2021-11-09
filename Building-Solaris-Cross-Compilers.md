@@ -23,7 +23,7 @@ First, build the binutils package from source via the following commands:
 
 ```
 mkdir build-binutils && cd build-binutils
-../binutils-2.30.0/configure --prefix="$PREFIX" --target="$TARGET" --with-sysroot="$SYSROOT" --disable-nls --disable-werror
+../binutils-2.30/configure --prefix="$PREFIX" --target="$TARGET" --with-sysroot="$SYSROOT" --disable-nls --disable-werror
 make && make install
 cd .. && rm -rf build-binutils
 ```
