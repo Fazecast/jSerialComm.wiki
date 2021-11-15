@@ -49,4 +49,4 @@ cd ..
 rm -rf build
 ```
 
-Finally, include the new toolchains in your path by adding `$HOME/x-tools/i486-unknown-linux-gnu/bin, `$HOME/x-tools/x86_64-unknown-linux-gnu/bin, `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
+Finally, include the new toolchains in your path by adding `$HOME/x-tools/i486-unknown-linux-gnu/bin`, `$HOME/x-tools/x86_64-unknown-linux-gnu/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
