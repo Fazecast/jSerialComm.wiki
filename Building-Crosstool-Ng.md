@@ -1,4 +1,4 @@
-In order to cross-compile for ARM or PowerPC, we recommend using the crosstool-ng tool that can be downloaded from [[here|http://crosstool-ng.org]]. Installation of this tool can be achieved via the following commands:
+In order to cross-compile for all applicable target architectures, we recommend using the crosstool-ng tool that can be downloaded from [[here|http://crosstool-ng.org]]. Installation of this tool can be achieved via the following commands:
 
 ```
 cd ~
@@ -13,12 +13,11 @@ cd ..
 rm -rf crosstool-ng-1.24.0
 ```
 
-In order to configure this tool to build for ARM-based architectures, you will need the ARM crosstool-ng configuration files (`jSerialComm32.config`, `jSerialComm32HF.config` and `jSerialComm64.config`) found in the `src/main/c/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
+In order to configure this tool to build for Linux-based architectures, you will need the crosstool-ng configuration files (`*.config`) found in the `src/main/c/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
 
 ```
-mkdir arm-build
-cd arm-build
-ct-ng arm-unknown-linux-gnueabi
+mkdir build
+cd build
 cp -f {LINUX_SUBDIR}/jSerialComm32.config .config
 ct-ng build
 ```
@@ -29,23 +28,25 @@ ct-ng build
 ```
 
 ```
-ct-ng aarch64-unknown-linux-gnu
 cp -f {LINUX_SUBDIR}/jSerialComm64.config .config
 ct-ng build
-cd ..
-rm -rf arm-build
 ```
 
-To build for PowerPC-based architectures, you will need the PowerPC crosstool-ng configuration files (`jSerialCommPPC64LE.config`) found in the `src/main/c/Linux` sub-directory of this project. For the following instructions, assume that this subdirectory can be found at `{LINUX_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
-
 ```
-mkdir powerpc-build
-cd powerpc-build
-ct-ng powerpc64le-unknown-linux-gnu
 cp -f {LINUX_SUBDIR}/jSerialCommPPC64LE.config .config
 ct-ng build
-cd ..
-rm -rf powerpc-build
 ```
 
-And finally, add the new toolchains to your path by adding `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
+```
+cp -f {LINUX_SUBDIR}/jSerialCommx86.config .config
+ct-ng build
+```
+
+```
+cp -f {LINUX_SUBDIR}/jSerialCommx86_64.config .config
+ct-ng build
+cd ..
+rm -rf build
+```
+
+Finally, include the new toolchains in your path by adding `$HOME/x-tools/i486-unknown-linux-gnu/bin, `$HOME/x-tools/x86_64-unknown-linux-gnu/bin, `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
