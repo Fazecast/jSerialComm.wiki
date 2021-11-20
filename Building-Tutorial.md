@@ -3,13 +3,14 @@ Building this library yourself is not advised (at least not for distribution) as
 ----
 #### Required Tools ####
 
-If you do choose to build this library for your specific system, the recommended methodology is to use Gradle coupled with two Java SDKs, versions 1.6 and 9.0.4 (for backward compatibility). These tools can be obtained from the following locations:
+If you do choose to build this library for your specific system, the recommended methodology is to use Crosstool-NG and Gradle coupled with two Java SDKs, versions 1.6 and 9.0.4 (for backward compatibility). These tools can be obtained from the following locations:
 
   * [[The Java SDK (JDK), version 1.6|https://www.oracle.com/java/technologies/javase-java-archive-javase6-downloads.html]]
   * [[The Java SDK (JDK), version 9.0.4|https://www.oracle.com/java/technologies/javase/javase9-archive-downloads.html]]
+  * [[Crosstool-NG|https://crosstool-ng.github.io/]]
   * [[Gradle|https://gradle.org/]]
 
-Please note that there may be alternate methods of obtaining the Java JDK based on your operating system (especially certain Linux distributions).
+Please note that there may be alternate methods of obtaining each of these tools based on your operating system (especially certain Linux distributions).
 
 If you would like to edit any of the source code or view it in an IDE (such as Eclipse), you can automatically create the Eclipse project files by entering the following instruction on a command line or terminal from the base directory of this project:
 
@@ -17,10 +18,68 @@ If you would like to edit any of the source code or view it in an IDE (such as E
 
 You can then import the project into Eclipse using the built-in "Import->Existing Project into Workspace" tool. (Note that if you use Eclipse as an IDE, you will probably want to install the Eclipse CDT plugin for proper handling of the C source code)
 
-Once the required tools have been installed, refer to the section corresponding to your specific Operating System for further instructions.
+Once the required tools have been installed, refer to the next section for instructions on how to cross-compile the various native libraries.
 
 ----
-#### Linux ####
+#### Cross-Compiling Native Libraries ####
+
+In order to cross-compile for all applicable target architectures, we recommend using the Crosstool-NG tool from a Linux (or WSL) platform that can be downloaded from [[here|http://crosstool-ng.org]]. Installation of this tool can be achieved by running the following commands from a Linux terminal:
+
+```
+cd ~
+wget http://crosstool-ng.org/download/crosstool-ng/crosstool-ng-1.24.0.tar.bz2
+tar xjf crosstool-ng-1.24.0.tar.bz2
+rm -rf crosstool-ng-1.24.0.tar.bz2
+cd crosstool-ng-1.24.0
+./configure --prefix=/usr
+make
+sudo make install
+cd ..
+rm -rf crosstool-ng-1.24.0
+```
+
+In order to configure this tool to build for the various required native architectures, you will need the Crosstool-NG configuration files (`*.config`) that can be downloaded from here. For the following instructions, assume that these files are located in a subdirectory at `{CONFIG_SUBDIR}`. Run the following commands from a Linux terminal to build the required toolchains:
+
+```
+mkdir build
+cd build
+cp -f {CONFIG_SUBDIR}/jSerialComm32.config .config
+ct-ng build
+```
+
+```
+cp -f {CONFIG_SUBDIR}/jSerialComm32HF.config .config
+ct-ng build
+```
+
+```
+cp -f {CONFIG_SUBDIR}/jSerialComm64.config .config
+ct-ng build
+```
+
+```
+cp -f {CONFIG_SUBDIR}/jSerialCommPPC64LE.config .config
+ct-ng build
+```
+
+```
+cp -f {CONFIG_SUBDIR}/jSerialCommx86.config .config
+ct-ng build
+```
+
+```
+cp -f {CONFIG_SUBDIR}/jSerialCommx86_64.config .config
+ct-ng build
+cd ..
+rm -rf build
+```
+
+Finally, include the new toolchains in your path by adding `$HOME/x-tools/i486-unknown-linux-gnu/bin`, `$HOME/x-tools/x86_64-unknown-linux-gnu/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabi/bin`, `$HOME/x-tools/arm-unknown-linux-gnueabihf/bin`, `$HOME/x-tools/aarch64-unknown-linux-gnu/bin`, and `$HOME/x-tools/powerpc64le-unknown-linux-gnu/bin` to your `$PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
+
+
+
+
+TODO: HERE
 
 To build the library on Linux, you will need both the 32- and 64-bit header files and libraries associated with the C Standard Library and GCC. On some distributions, these packages can be obtained by installing the *multilib* versions of the required Linux tools. On other distros, you will have to manually install them by specifying the correct extensions (.i686 and .x86_64) in your package manager.
 
