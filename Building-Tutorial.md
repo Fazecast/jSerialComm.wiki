@@ -3,12 +3,13 @@ Building this library yourself is not advised (at least not for distribution) as
 ----
 #### Required Tools ####
 
-If you do choose to build this library yourself, the recommended methodology is to use Crosstool-NG and Gradle coupled with two Java SDKs, versions 1.6 and 9.0.4 (for backward compatibility). These tools can be obtained from the following locations:
+If you do choose to build this library yourself, the recommended methodology is to use Crosstool-NG, Clang, and Gradle, coupled with two Java SDKs, versions 1.6 and 9.0.4 (for backward compatibility). These tools can be obtained from the following locations:
 
   * [[The Java SDK (JDK), version 1.6|https://www.oracle.com/java/technologies/javase-java-archive-javase6-downloads.html]]
   * [[The Java SDK (JDK), version 9.0.4|https://www.oracle.com/java/technologies/javase/javase9-archive-downloads.html]]
   * [[Crosstool-NG|https://crosstool-ng.github.io/]]
   * [[Gradle|https://gradle.org/]]
+  * [[Clang|https://clang.llvm.org/]]
 
 Please note that there may be alternate methods of obtaining each of these tools based on your operating system (especially certain Linux distributions).
 
@@ -132,6 +133,34 @@ export PATH="$PREFIX/bin:$PATH"
 ```
 
 Continue by building the binutils package followed by GCC. At this point, both working cross-compilers should be fully installed in `~/x-tools/$TARGET/bin`. Add the new toolchains to your path by adding `$HOME/x-tools/x86_64-sun-solaris2.10/bin` and `$HOME/x-tools/sparc-sun-solaris2.10/bin` to your PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
+
+----
+#### Building FreeBSD Cross Compilers ####
+
+In order to build for the various FreeBSD architectures, you will need [[Clang|https://clang.llvm.org]] installed on your system. The rest of the setup process involves obtaining and setting up the OS-specific headers and libraries which can be done by executing the following commands:
+
+```
+mkdir -p $HOME/x-tools/x86_64-unknown-freebsd11.2 && cd $HOME/x-tools/x86_64-unknown-freebsd11.2
+wget http://ftp.plusline.de/FreeBSD/releases/amd64/11.2-RELEASE/base.txz
+tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
+rm base.txz
+```
+
+```
+mkdir -p $HOME/x-tools/arm64-unknown-freebsd11.2 && cd $HOME/x-tools/arm64-unknown-freebsd11.2
+wget http://ftp.plusline.de/FreeBSD/releases/arm64/11.2-RELEASE/base.txz
+tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
+rm base.txz
+```
+
+```
+mkdir -p $HOME/x-tools/i386-unknown-freebsd11.2 && cd $HOME/x-tools/i386-unknown-freebsd11.2
+wget http://ftp.plusline.de/FreeBSD/releases/i386/11.2-RELEASE/base.txz
+tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
+rm base.txz
+```
+
+Ensure that `clang` is present in your PATH and accessible via the command line. If it is not, the location of the clang binary should be added to your PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
 
 ----
 #### Building Mac OS Cross Compilers ####
