@@ -215,6 +215,7 @@ make linux
 make arm
 make powerpc
 make solaris
+make freebsd
 make osx
 make android
 cd ../../../..
