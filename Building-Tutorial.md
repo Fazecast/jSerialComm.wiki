@@ -7,9 +7,9 @@ If you do choose to build this library yourself, the recommended methodology is 
 
   * [[The Java SDK (JDK), version 1.6|https://www.oracle.com/java/technologies/javase-java-archive-javase6-downloads.html]]
   * [[The Java SDK (JDK), version 9.0.4|https://www.oracle.com/java/technologies/javase/javase9-archive-downloads.html]]
+  * [[Clang|https://clang.llvm.org/]] and [[LLD|https://lld.llvm.org/]]
   * [[Crosstool-NG|https://crosstool-ng.github.io/]]
   * [[Gradle|https://gradle.org/]]
-  * [[Clang|https://clang.llvm.org/]]
 
 Please note that there may be alternate methods of obtaining each of these tools based on your operating system (especially certain Linux distributions).
 
@@ -137,7 +137,7 @@ Continue by building the binutils package followed by GCC. At this point, both w
 ----
 #### Building FreeBSD Cross Compilers ####
 
-In order to build for the various FreeBSD architectures, you will need [[Clang|https://clang.llvm.org]] installed on your system. The rest of the setup process involves obtaining and setting up the OS-specific headers and libraries which can be done by executing the following commands:
+In order to build for the various FreeBSD architectures, you will need [[Clang|https://clang.llvm.org]] and [[LLD|https://lld.llvm.org/]] installed on your system (usually available via your OS's package manager under the package names `clang` and `lld`). The rest of the setup process involves obtaining and setting up the OS-specific headers and libraries which can be done by executing the following commands:
 
 ```
 mkdir -p $HOME/x-tools/x86_64-unknown-freebsd11.2 && cd $HOME/x-tools/x86_64-unknown-freebsd11.2
