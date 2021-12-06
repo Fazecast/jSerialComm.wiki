@@ -196,6 +196,26 @@ cd .. && rm -rf osxcross
 Include the new toolchains in your path by adding `$HOME/x-tools/osxcross/bin` and `$HOME/x-tools/osx32/bin` to your `PATH` variable in the `~/.bash_profile` or `~/.bashrc` file.
 
 ----
+#### Building Windows Cross Compilers ####
+
+In order to build for Windows, you will need GCC installed on your system. The prerequisites and toolchain source code can be obtained via the following commands:
+
+```
+sudo apt install -y python3 python3-distutils doxygen liblzma-dev zlib1g-dev libxml2-dev python3-yaml git libedit-dev swig
+git clone https://github.com/mstorsjo/llvm-mingw.git && cd llvm-mingw
+```
+
+You will need to specify that the toolchain should be linked against the MSVCRT Windows library by opening the `build-mingw-w64.sh` file in your preferred editor (`nano` or `vi`), and changing the `DEFAULT_MSVCRT` flag from `ucrt` to `msvcrt`. The architecture-specific toolchains can then be created by executing the following commands:
+
+```
+./build-all.sh $HOME/x-tools/windows/
+./strip-llvm.sh $HOME/x-tools/windows/
+cd .. && rm -rf llvm-mingw
+```
+
+Ensure that the newly built toolchains are present in your PATH by adding `$HOME/x-tools/windows/bin` to your PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
+
+----
 #### Cross-Compiling Native Libraries ####
 
 Before beginning compilation of the various libraries, ensure that the JDK_HOME environment variable has been set for the 9.0.4 version of your Java SDK. The correct directory can usually be found by entering the following command:  
@@ -208,7 +228,13 @@ Export the result of this command up to BUT NOT INCLUDING the "/jre/bin/java" po
 
 If you installed the 9.0.4 version of the Java JDK to non-standard location, you may need to manually specify its location (e.g., `/usr/local/jdk-9.0.4`). It is a good idea to add this `export` command to your `~/.bash_profile` or `~/.bashrc` file to avoid having to repeat this step in the future.
 
-Change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
+Change directories to **jSerialComm/src/main/c/Windows/**, and run the following command:
+
+```
+make
+```
+
+Then, change directories to **jSerialComm/src/main/c/Posix/**, and run the following commands in order:
 
 ```
 make linux
@@ -223,23 +249,3 @@ gradle build
 ```
 
 The resulting *jSerialComm* library can be found in the project directory **jSerialComm/build/libs/** under the name "jSerialComm-{VERSION}.jar"
-
-----
-#### Windows ####
-
-Ensure that the Visual Studio C++ Compiler is installed on your system.  If it is not, you can download a free version (Visual C++ 2019 Community) from [[here|https://www.visualstudio.com/downloads/download-visual-studio-vs]].
-
-Open a command prompt (`Run->'cmd'`) and change to the following project directory:  **jSerialComm\src\main\c\Windows\**
-
-On Windows, the Visual Studio Compiler must be configured to build either 32- or 64-bit binaries but never both at the same time.  Therefore, you will have to build binaries for the two architectures separately. For the following commands, {VC_DIRECTORY} is the installation directory of your Visual Studio C++ Compiler (for example: *C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC* or *C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Auxiliary\Build*). Run the following commands in order:
-
-```
-{VC_DIRECTORY}\vcvarsall.bat x64
-nmake win64
-{VC_DIRECTORY}\vcvarsall.bat x86
-nmake win32
-cd ..\..\..\..
-gradle build
-```
-
-The resulting *jSerialComm* library can be found in the project directory **jSerialComm\build\libs\** under the name "jSerialComm-{VERSION}.jar"
