@@ -22,6 +22,15 @@ SerialPort.getCommPort(String portDescriptor)
 Replace the *username* parameter with your current username. (If you are not sure what your username is, type `whoami` and it will tell you.) If you are using SUSE 11.3 or higher, replace the '-a -G' flags with a single '-A' flag. Log out and you should have access to the serial port after logging back in.
 
 ----
+#### Usage with a Terminal-Built Java Application ####
+
+If you are looking to use jSerialComm with a simple command-line Java application, this can be achieved through the following steps:
+
+ 1. Copy *jSerialComm-X.X.X.jar* into the same directory as your main Java source code file, where `X.X.X` refers to the current version of the jSerialComm library.
+ 2. Assuming your main Java source file is named Main.java, compile your Java application using the following command: `javac -cp ".:./jSerialComm-X.X.X.jar" Main.java`
+ 3. Run the compiled application using: `java -cp ".:./jSerialComm-X.X.X.jar" Main`
+
+----
 #### Import Using an Automated Build System ####
 
 Instead of manually copying the *jSerialComm.jar* file into your own project, you can automatically add it as a dependency from the [[Maven Central Repository|http://search.maven.org/]]. Use one of the following dependency declarations depending on the build system you are using:
