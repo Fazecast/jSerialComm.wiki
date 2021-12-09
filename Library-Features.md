@@ -21,8 +21,9 @@ This java library provides a platform-independent way to access standard serial 
 ----
 #### Supported Platforms ####
 
-  * Windows 7 and later
-  * Mac OS X Tiger (10.4) and later
-  * All Linux distributions
-  * Solaris 10 and later
+  * Windows 7 and later (32-bit, 64-bit, and ARM)
+  * Mac OS X Tiger (10.4) and later (32/64-bit Intel and Apple Silicon)
+  * All Linux distributions (32/64-bit x86 and ARM)
+  * Solaris 10 and later (32/64-bit x86 and SPARC)
+  * FreeBSD (32/64-bit x86 and ARM64)
   * ARM/Intel/AMD Mobile Linux derivatives (e.g. RaspberryPi, BeagleBone)
