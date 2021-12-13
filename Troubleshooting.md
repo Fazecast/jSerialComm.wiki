@@ -95,3 +95,9 @@ It is possible to change the location of the temp folder by inserting the follow
 ```System.setProperty("java.io.tmpdir", "/a/folder/where/execution/is/allowed")```
 
 When doing this, make sure that the folder you specify already exists and has the correct permissions set to allow execution of a shared library.
+
+Optionally, the same result can be achieved by running your Java application from the command line and specifying the `java.io.tmpdir` directory as an additional parameter, e.g.:
+
+```java -Djava.io.tmpdir=/folder/of/your/choice -jar yourApplication.jar```
+
+On Windows, you may be able to achieve the same result by setting the TMP environment variable (either through the Settings->System Properties->Environment Variables GUI or via ```SET TMP=C:\Desired\Tmp\Folder``` in a command terminal), although setting this variable through Java is preferable when possible.
