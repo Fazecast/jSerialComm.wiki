@@ -12,6 +12,7 @@ The following list indicates the modes of operation possible using this library,
     * [For Write Status](#for-write-status)
     * [For Full Packet Data Reception](#for-full-packet-data-reception)
     * [For Delimited Packet Reception](#for-delimited-packet-reception)
+    * [For Control Line Status Changes or Errors](#for-control-line-status-changes-or-errors)
 
 ***Note** that no matter what mode you choose*, if you specify a read timeout and no data is available for reading before that timeout expires, any pending calls to a `read()` or `readBytes()` method will throw a [[SerialPortTimeoutException|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortTimeoutException.html]].
 
@@ -77,3 +78,9 @@ To specify this mode of operation, you simply register a [[SerialPortMessageList
 In this case, your callback will be triggered whenever a set amount of data has been read from the serial port. This raw data will be returned to you within your own callback, so there is no further need to read directly from the serial port.
 
 To specify this mode of operation, you simply register a [[SerialPortPacketListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that in order to enable this mode, you must override both the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]] **and** the [[getPacketSize()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortPacketListener.html#getPacketSize--]] method to return the number of data bytes you expect receive when your callback is triggered. Please refer to [[this|Event Based Reading Usage Example]] usage wiki for an example of how to use this functionality.
+
+##### *For Control Line Status Changes or Errors* #####
+
+In this case, your callback will be triggered whenever either a modem control line status changes or a communication error has been detected, depending on which specific control lines and/or errors your custom callback is registered to listen for. In almost all cases, this mode of operation should never be used, because underlying differences and lack of support among the various operating systems and device drivers make it unlikely that code listening for these events will behave similarly across different serial devices or OS's.
+
+To specify this mode of operation, you simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return one or more of the event types OR'd together from the list of possible "Secondary Events" shown on [[this page|Event Based Reading Usage Example]].
