@@ -1,12 +1,26 @@
 If you would like to use the *jSerialComm* library in a completely asynchronous fashion, you can enable event-based callbacks via the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. This method takes your own custom callback object as a parameter which must implement the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] interface. In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events.
 
-The events you can listen for are:
+The primary events you can listen for are:
 
   * Data Available for Reading ([[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]])
   * Data Writing Successful ([[LISTENING_EVENT_DATA_WRITTEN|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_WRITTEN]])
   * Data Bytes Received ([[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]])
   * Fixed-Length Data Packet Received
   * Byte- or Multibyte-Delimited Message Received
+
+Secondary events you can listen for, but which are not recommended for practical use due to their support being extremely limited across the various operating systems and device drivers, are:
+
+  * Break Interrupt Notification ([[LISTENING_EVENT_BREAK_INTERRUPT|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_BREAK_INTERRUPT]])
+  * Carrier Detect Notification ([[LISTENING_EVENT_CARRIER_DETECT|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_CARRIER_DETECT]])
+  * CTS Line Status Change ([[LISTENING_EVENT_CTS|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_CTS]])
+  * DSR Line Status Change ([[LISTENING_EVENT_DSR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DSR]])
+  * Ring Indicator Line Status Change ([[LISTENING_EVENT_RING_INDICATOR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_RING_INDICATOR]])
+  * Framing Error Detected ([[LISTENING_EVENT_FRAMING_ERROR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_FRAMING_ERROR]])
+  * Device Driver Buffer Overrun Detected ([[LISTENING_EVENT_FIRMWARE_OVERRUN_ERROR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_FIRMWARE_OVERRUN_ERROR]])
+  * Application Buffer Overrun Detected ([[LISTENING_EVENT_SOFTWARE_OVERRUN_ERROR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_SOFTWARE_OVERRUN_ERROR]])
+  * Parity Error Detected ([[LISTENING_EVENT_PARITY_ERROR|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_PARITY_ERROR]])
+
+Note that these secondary event types are for notification purposes only and carry no additional payload or information.
 
 #### Data Available for Reading Example ####
 
