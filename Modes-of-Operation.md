@@ -51,7 +51,7 @@ To specify this mode of operation, you must call the [[setComPortTimeouts()|http
 
 #### Event-Driven Callback Mode ####
 
-In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. Your callback can even listen for multiple types of events simultaneously by OR'ing together the various event type flags as described [[here|Event Based Reading Usage Example]]. Note that all timeout settings are disregarded when the serial port is operating in event-driven callback mode, and you should never try to mix both event-driven and synchronous port communications at the same time. The events you can listen for are:
+In any of the event-driven callback modes, you can register your own custom callback to be triggered upon certain serial I/O events. Your callback can even listen for multiple types of events simultaneously by OR'ing together the various event type flags as described [[here|Event Based Reading Usage Example]]. Note that all timeout settings are disregarded when the serial port is operating in an event-driven callback mode listening for the [[LISTENING_EVENT_DATA_RECEIVED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_RECEIVED]] event type, and you should never try to mix both event-driven and synchronous port communications at the same time. The events you can listen for are:
 
 ##### *For Data Availability* #####
 
