@@ -260,6 +260,7 @@ make arm
 make powerpc
 make solaris
 make freebsd
+make openbsd
 make osx
 make android
 cd ../../../..
