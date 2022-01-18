@@ -135,9 +135,9 @@ export PATH="$PREFIX/bin:$PATH"
 Continue by building the binutils package followed by GCC. At this point, both working cross-compilers should be fully installed in `~/x-tools/$TARGET/bin`. Add the new toolchains to your path by adding `$HOME/x-tools/x86_64-sun-solaris2.10/bin` and `$HOME/x-tools/sparc-sun-solaris2.10/bin` to your PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
 
 ----
-#### Building FreeBSD Cross Compilers ####
+#### Building BSD Cross Compilers ####
 
-In order to build for the various FreeBSD architectures, you will need [[Clang|https://clang.llvm.org]] and [[LLD|https://lld.llvm.org/]] installed on your system (usually available via your OS's package manager under the package names `clang` and `lld`). The rest of the setup process involves obtaining and setting up the OS-specific headers and libraries which can be done by executing the following commands:
+In order to build for the various FreeBSD and OpenBSD architectures, you will need [[Clang|https://clang.llvm.org]] and [[LLD|https://lld.llvm.org/]] installed on your system (usually available via your OS's package manager under the package names `clang` and `lld`). The rest of the setup process involves obtaining and setting up the OS-specific headers and libraries which can be done by executing the following commands:
 
 ```
 mkdir -p $HOME/x-tools/x86_64-unknown-freebsd11.2 && cd $HOME/x-tools/x86_64-unknown-freebsd11.2
@@ -158,6 +158,24 @@ mkdir -p $HOME/x-tools/i386-unknown-freebsd11.2 && cd $HOME/x-tools/i386-unknown
 wget http://ftp.plusline.de/FreeBSD/releases/i386/11.2-RELEASE/base.txz
 tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
 rm base.txz
+```
+
+```
+mkdir -p $HOME/x-tools/amd64-unknown-openbsd6.2 && cd $HOME/x-tools/amd64-unknown-openbsd6.2
+wget https://ftp.nluug.nl/pub/OpenBSD/6.2/amd64/base62.tgz
+wget https://ftp.nluug.nl/pub/OpenBSD/6.2/amd64/comp62.tgz
+tar -xf base62.tgz ./usr/lib/ ./usr/include/
+tar -xf comp62.tgz ./usr/lib/ ./usr/include/
+rm base62.tgz comp62.tgz
+```
+
+```
+mkdir -p $HOME/x-tools/i386-unknown-openbsd6.2 && cd $HOME/x-tools/i386-unknown-openbsd6.2
+wget https://ftp.nluug.nl/pub/OpenBSD/6.2/i386/base62.tgz
+wget https://ftp.nluug.nl/pub/OpenBSD/6.2/i386/comp62.tgz
+tar -xf base62.tgz ./usr/lib/ ./usr/include/
+tar -xf comp62.tgz ./usr/lib/ ./usr/include/
+rm base62.tgz comp62.tgz
 ```
 
 Ensure that `clang` is present in your PATH and accessible via the command line. If it is not, the location of the clang binary should be added to your PATH variable in the` ~/.bash_profile` or `~/.bashrc` file.
