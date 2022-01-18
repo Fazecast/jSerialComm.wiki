@@ -28,4 +28,5 @@ This java library provides a platform-independent way to access standard serial 
   * All Linux distributions (32/64-bit x86, ARM, and PowerPC)
   * Solaris 10 and later (32/64-bit x86 and SPARC)
   * FreeBSD (32/64-bit x86 and ARM64)
+  * OpenBSD (32/64-bit x86)
   * ARM/Intel/AMD Mobile Linux derivatives (e.g. RaspberryPi, BeagleBone)
