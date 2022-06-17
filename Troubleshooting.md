@@ -88,7 +88,7 @@ port.closePort();
 ```
 
 ----
-**11) I am trying to use the library on a computer which does not allow access to the local temp folder.**
+**11) I am trying to use the library on a computer that does not allow access to the local temp folder.**
 
 It is possible to change the location of the temp folder by inserting the following line in your Java application somewhere before the first use of the jSerialComm library:
 
@@ -101,3 +101,10 @@ Optionally, the same result can be achieved by running your Java application fro
 ```java -Djava.io.tmpdir=/folder/of/your/choice -jar yourApplication.jar```
 
 On Windows, you may be able to achieve the same result by setting the TMP environment variable (either through the Settings->System Properties->Environment Variables GUI or via ```SET TMP=C:\Desired\Tmp\Folder``` in a command terminal), although setting this variable through Java is preferable when possible.
+
+----
+**12) I am trying to use the library on a computer that does not allow execution of ANY locally extracted native libraries.**
+
+In the rare case that your device does not allow execution of any native code that was not installed on it by an administrator or IT personnel, jSerialComm supports loading a pre-extracted version of its native library from a user-defined location using the startup flag: `-DjSerialComm.library.path="<LIB_PATH>"`, where `LIB_PATH` can either be a directory containing the single native jSerialComm library for your correct architecture or the entire extracted arch-specific directory structure from inside the jSerialComm JAR file.
+
+This method should be used as a last resort as it makes versioning and upgrading much more difficult and error-prone.
