@@ -23,7 +23,7 @@ This java library provides a platform-independent way to access standard serial 
 ----
 #### Supported Platforms ####
 
-  * Windows 7 and later (32-bit, 64-bit, and ARM)
+  * Windows XP and later (32-bit, 64-bit, ARM, and ARM64)
   * Mac OS X Tiger (10.4) and later (32/64-bit Intel and Apple Silicon)
   * All Linux distributions (32/64-bit x86, ARM, and PowerPC)
   * Solaris 10 and later (32/64-bit x86 and SPARC)
