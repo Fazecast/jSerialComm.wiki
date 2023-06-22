@@ -141,29 +141,29 @@ In order to build for the various FreeBSD and OpenBSD architectures, you will ne
 
 ```
 mkdir -p $HOME/x-tools/x86_64-unknown-freebsd11.2 && cd $HOME/x-tools/x86_64-unknown-freebsd11.2
-wget http://ftp.plusline.de/FreeBSD/releases/amd64/11.2-RELEASE/base.txz
+wget http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/amd64/11.2-RELEASE/base.txz
 tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
 rm base.txz
 ```
 
 ```
 mkdir -p $HOME/x-tools/arm64-unknown-freebsd11.2 && cd $HOME/x-tools/arm64-unknown-freebsd11.2
-wget http://ftp.plusline.de/FreeBSD/releases/arm64/11.2-RELEASE/base.txz
+wget http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/arm64/11.2-RELEASE/base.txz
 tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
 rm base.txz
 ```
 
 ```
 mkdir -p $HOME/x-tools/i386-unknown-freebsd11.2 && cd $HOME/x-tools/i386-unknown-freebsd11.2
-wget http://ftp.plusline.de/FreeBSD/releases/i386/11.2-RELEASE/base.txz
+wget http://ftp-archive.freebsd.org/pub/FreeBSD-Archive/old-releases/i386/11.2-RELEASE/base.txz
 tar -xf base.txz ./lib/ ./usr/lib/ ./usr/include/
 rm base.txz
 ```
 
 ```
 mkdir -p $HOME/x-tools/amd64-unknown-openbsd6.2 && cd $HOME/x-tools/amd64-unknown-openbsd6.2
-wget https://ftp.nluug.nl/pub/OpenBSD/6.2/amd64/base62.tgz
-wget https://ftp.nluug.nl/pub/OpenBSD/6.2/amd64/comp62.tgz
+wget https://openbsd.ipacct.com/pub/OpenBSD/6.2/amd64/base62.tgz
+wget https://openbsd.ipacct.com/pub/OpenBSD/6.2/amd64/comp62.tgz
 tar -xf base62.tgz ./usr/lib/ ./usr/include/
 tar -xf comp62.tgz ./usr/lib/ ./usr/include/
 rm base62.tgz comp62.tgz
@@ -171,8 +171,8 @@ rm base62.tgz comp62.tgz
 
 ```
 mkdir -p $HOME/x-tools/i386-unknown-openbsd6.2 && cd $HOME/x-tools/i386-unknown-openbsd6.2
-wget https://ftp.nluug.nl/pub/OpenBSD/6.2/i386/base62.tgz
-wget https://ftp.nluug.nl/pub/OpenBSD/6.2/i386/comp62.tgz
+wget https://openbsd.ipacct.com/pub/OpenBSD/6.2/i386/base62.tgz
+wget https://openbsd.ipacct.com/pub/OpenBSD/6.2/i386/comp62.tgz
 tar -xf base62.tgz ./usr/lib/ ./usr/include/
 tar -xf comp62.tgz ./usr/lib/ ./usr/include/
 rm base62.tgz comp62.tgz
