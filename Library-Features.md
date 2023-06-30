@@ -15,6 +15,7 @@ This java library provides a platform-independent way to access standard serial 
   * Callback notification when:
     * New data is available for reading
     * All data has been successfully written
+    * A serial device has become disconnected
     * A complete fixed-length data packet has arrived
     * A delimited string-based message has been received
     * Modem control lines have changed state
