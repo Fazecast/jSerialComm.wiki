@@ -9,6 +9,7 @@ The following list indicates the modes of operation possible using this library,
   * [Read/Write Full-Blocking Mode](#readwrite-full-blocking-mode)
   * [Event-Driven Callback Mode](#event-driven-callback-mode)
     * [For Data Availability](#for-data-availability)
+    * [For Port Disconnects](#for-port-disconnects)
     * [For Write Status](#for-write-status)
     * [For Full Packet Data Reception](#for-full-packet-data-reception)
     * [For Delimited Packet Reception](#for-delimited-packet-reception)
@@ -58,6 +59,12 @@ In any of the event-driven callback modes, you can register your own custom call
 In this case, your callback will be triggered whenever there is **any** data available to be read over the serial port. Once your callback is triggered, you can optionally call [[bytesAvailable()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#bytesAvailable--]] to determine how much data is available to read, and you actually read the data using any of the `read()` or `readBytes()` methods.
 
 To specify this mode of operation, you simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_DATA_AVAILABLE|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_DATA_AVAILABLE]] to enable this mode. Please refer to [[this|Event Based Reading Usage Example]] usage wiki for an example of how to use this functionality.
+
+##### *For Port Disconnects* #####
+
+In this case, your callback will be triggered whenever it is detected that your serial port has become disconnected, either because the remote device closed the connection or the cable was unplugged. Listening for this event type is **highly** recommended, so that your application can gracefully handle port disconnects by closing the serial port and either attempting to reconnect or notifying the end user.
+
+To specify this mode of operation, simply register a [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]] that implements your custom callback using the [[addDataListener()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#addDataListener-com.fazecast.jSerialComm.SerialPortDataListener-]] method. Note that you must override the [[getListeningEvents()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html#getListeningEvents--]] method to return [[LISTENING_EVENT_PORT_DISCONNECTED|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#LISTENING_EVENT_PORT_DISCONNECTED]] to enable this mode.
 
 ##### *For Write Status* #####
 
