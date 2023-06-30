@@ -9,4 +9,5 @@
     * **[[Input/OutputStream|Java InputStream and OutputStream Interfacing Usage Example]]**
     * **[[Event-Based|Event Based Reading Usage Example]]**
   * **[[API Documentation|http://fazecast.github.io/jSerialComm/javadoc/]]**
+  * **[[Using Snapshots for Testing]]**
   * **[[Troubleshooting]]**
