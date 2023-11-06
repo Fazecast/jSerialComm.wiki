@@ -108,3 +108,10 @@ On Windows, you may be able to achieve the same result by setting the TMP enviro
 In the rare case that your device does not allow execution of any native code that was not installed on it by an administrator or IT personnel, jSerialComm supports loading a pre-extracted version of its native library from a user-defined location using the startup flag: `-DjSerialComm.library.path="<LIB_PATH>"`, where `LIB_PATH` can either be a directory containing the single native jSerialComm library for your correct architecture or the entire extracted arch-specific directory structure from inside the jSerialComm JAR file.
 
 This method should be used as a last resort as it makes versioning and upgrading much more difficult and error-prone.
+
+----
+**13) When trying to connect to an Arduino-based device, the Arduino resets every time I connect to it.**
+
+Unfortunately, Arduino devices utilize the RTS data signal as a means to reset the device, and Linux provides no way of disabling an RTS transition until *after* a serial port has been opened.
+
+In order to mitigate this as much as possible (and potentially solve it altogether depending on your device), you should call `clearDTR()` on your serial port object **before** opening it. This will clear the DTR line as quickly as possible, making it less likely that your device will reset. Also, once you have connected to your device one time using this method, it should never reset again upon connection until the next time you reboot your computer.
