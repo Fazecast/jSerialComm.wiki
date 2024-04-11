@@ -115,3 +115,12 @@ This method should be used as a last resort as it makes versioning and upgrading
 Unfortunately, Arduino devices utilize the RTS data signal as a means to reset the device, and Linux provides no way of disabling an RTS transition until *after* a serial port has been opened.
 
 In order to mitigate this as much as possible (and potentially solve it altogether depending on your device), you should call `clearDTR()` on your serial port object **before** opening it. This will clear the DTR line as quickly as possible, making it less likely that your device will reset. Also, once you have connected to your device one time using this method, it should never reset again upon connection until the next time you reboot your computer.
+
+----
+**14) I am using this library in an Apache Tomcat application, and upon redeployment I receive an error about the library being "already loaded in another classloader."**
+
+If you plan to use this library within an Apache Tomcat application, please set the ```jSerialComm.library.randomizeNativeName``` property to `true` before accessing any functionality within the SerialPort class to address an issue whereby the Tomcat bootloader tries to reinitialize the library multiple times. This can either be done by passing ```-DjSerialComm.library.randomizeNativeName="true"``` as a command line parameter or by calling the following within your own application before using any SerialPort functionality:
+
+```
+System.setProperty("jSerialComm.library.randomizeNativeName", "true")
+```
