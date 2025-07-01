@@ -1,7 +1,7 @@
 ![](http://fazecast.github.io/jSerialComm/images/logo-with-title-black.png)
 <br />*A platform-independent serial port access library for Java*<br />
 **Current Version**: *2.11.2* ([[Download JAR file here|https://repo1.maven.org/maven2/com/fazecast/jSerialComm/2.11.2/jSerialComm-2.11.2.jar]])<br />
-**Snapshot Version**: *2.11.1-SNAPSHOT* ([[Download JAR file here|https://oss.sonatype.org/content/repositories/snapshots/com/fazecast/jSerialComm/2.11.1-SNAPSHOT/jSerialComm-2.11.1-20240515.234541-3.jar]])
+**Snapshot Version**: *2.11.3-SNAPSHOT* ([[Download JAR file here|https://central.sonatype.com/repository/maven-snapshots/com/fazecast/jSerialComm/2.11.3-SNAPSHOT/jSerialComm-2.11.3-20250701.153448-1.jar]])
 
 ----
 ### What is jSerialComm? ###
