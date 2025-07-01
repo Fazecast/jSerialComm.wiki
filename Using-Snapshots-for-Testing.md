@@ -24,7 +24,7 @@ To utilize the library snapshot (e.g., for an artifact called `2.10.1-SNAPSHOT`)
 **Remember to change your jSerialComm dependency back after you have completed testing!!!**
 
 ----
-One further note, if you utilize a build system, you may need to instruct it where it can find snapshots in Maven Central. This can be achieved by adding a new repository entry for `https://oss.sonatype.org/content/repositories/snapshots` to your build script.
+One further note, if you utilize a build system, you may need to instruct it where it can find snapshots in Maven Central. This can be achieved by adding a new repository entry for `https://central.sonatype.com/repository/maven-snapshots/` to your build script.
 
 For Gradle/Groovy, for example, this might look like:
 
@@ -32,7 +32,7 @@ For Gradle/Groovy, for example, this might look like:
 repositories {
     mavenCentral()
     maven {
-        url "https://oss.sonatype.org/content/repositories/snapshots"
+        url "https://central.sonatype.com/repository/maven-snapshots/"
     }
 }
 ```
@@ -43,7 +43,7 @@ While for Kotlin, this might look like:
 repositories {
     mavenCentral()
     maven {
-        url = uri("https://oss.sonatype.org/content/repositories/snapshots")
+        url = uri("https://central.sonatype.com/repository/maven-snapshots/")
     }
 }
 ```
