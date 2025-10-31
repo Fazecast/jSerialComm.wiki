@@ -142,6 +142,8 @@ In this case, your callback will be triggered whenever a message has been receiv
 
 *Note* that in this case, you must implement the [[SerialPortMessageListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortMessageListener.html]] which is itself a sub-class of the [[SerialPortDataListener|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPortDataListener.html]].
 
+Note that in "start of message" delimiting, there is no way to know that a message is complete until you receive the delimiter for the next message. In other words, if `N` messages are sent, you will always receive `N-1` messages (the `N`th message has been received, but it is being buffered because we don't know its full length). This is useful for streaming data protocols where new packets are start-delimited and constantly arriving. If you have sparsely transmitted messages, end-delimiting your packets is a better choice.
+
 The following example shows one way to use this event trigger. Notice that in this example, we actually define a qualified listener class instead of passing in an anonymous one as in the previous examples. Either method is fine, and both are shown simply for illustrative purposes:
 
 ```
