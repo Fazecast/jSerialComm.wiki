@@ -124,3 +124,12 @@ If you plan to use this library within an Apache Tomcat application, please set 
 ```
 System.setProperty("jSerialComm.library.randomizeNativeName", "true")
 ```
+
+----
+**15) I am using this library with a Java version >= 24, and I receive a warning about "a restricted method in java.lang.System has been called" or "java.lang.System::loadLibrary has been called by com.fazecast.jSerialComm.SerialPort."**
+
+Starting with Java 24, restrictions have been tightened on the use of code which calls native library functions. See the following [explanation](https://inside.java/2024/12/09/quality-heads-up/) for the reasoning behind this change. To allow your code to access native library functions, you will need to invoke your Java application with one of the following additional command-line flags: `--enable-native-access=com.fazecast.jSerialComm` to specifically allow jSerialComm to access native code or `--enable-native-access=ALL-UNNAMED` to allow all libraries used by your application to access native code, like so:
+
+```
+java --enable-native-access=com.fazecast.jSerialComm YourMainClass
+```
