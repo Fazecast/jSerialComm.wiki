@@ -23,6 +23,44 @@ Secondary events you can listen for, but which are not recommended for practical
 
 Note that these secondary event types are for notification purposes only and carry no additional payload or information.
 
+#### Port Disconnected Example ####
+
+In this case, your callback will be triggered *once* whenever your port is physically disconnected or unplugged. Once your callback is triggered with this event, you should set a flag so that the main thread of your program knows to close and optionally re-attempt to open the port. **DO NOT ATTEMPT TO CLOSE OR RE-OPEN THE PORT FROM WITHIN THE CALLBACK FUNCTION!**
+
+The following example shows one way to use this event trigger:
+
+```
+// PLACE THESE IN YOUR CLASS IMPLEMENTATION, NOT IN A FUNCTION
+private volatile boolean portOpen = false;
+private SerialPort comPort = null;
+
+private void openPort()
+{
+   if (comPort != null)
+      comPort.closePort();
+   comPort = SerialPort.getCommPorts()[0];
+   portOpen = comPort.openPort();
+   comPort.addDataListener(new SerialPortDataListener() {
+      @Override
+      public int getListeningEvents() { return SerialPort.LISTENING_EVENT_PORT_DISCONNECTED; }
+      @Override
+      public void serialEvent(SerialPortEvent event)
+      {
+         if (event.getEventType() == SerialPort.LISTENING_EVENT_PORT_DISCONNECTED)
+            portOpen = false;
+      }
+   });
+}
+
+// PLACE SOMEWHERE IN YOUR MAIN CODE OR IN A SEPARATE THREAD
+while (true)
+{
+   if (!portOpen)
+      openPort();
+   // Implement some sort of Thread sleep or condition variable wakeup mechanism so as not to busy-loop
+}
+```
+
 #### Data Available for Reading Example ####
 
 In this case, your callback will be triggered whenever there is **any** data available to be read over the serial port. Once your callback is triggered, you can optionally call [[bytesAvailable()|http://fazecast.github.io/jSerialComm/javadoc/com/fazecast/jSerialComm/SerialPort.html#bytesAvailable--]] to determine how much data is available to read, and you must actually read the data using any of the `read()` or `readBytes()` methods.
