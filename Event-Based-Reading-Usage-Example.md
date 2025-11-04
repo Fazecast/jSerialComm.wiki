@@ -71,11 +71,12 @@ comPort.addDataListener(new SerialPortDataListener() {
    @Override
    public void serialEvent(SerialPortEvent event)
    {
-      if (event.getEventType() != SerialPort.LISTENING_EVENT_DATA_AVAILABLE)
-         return;
-      byte[] newData = new byte[comPort.bytesAvailable()];
-      int numRead = comPort.readBytes(newData, newData.length);
-      System.out.println("Read " + numRead + " bytes.");
+      if ((event.getEventType() & SerialPort.LISTENING_EVENT_DATA_AVAILABLE) > 0)
+      {
+         byte[] newData = new byte[comPort.bytesAvailable()];
+         int numRead = comPort.readBytes(newData, newData.length);
+         System.out.println("Read " + numRead + " bytes.");
+      }
    }
 });
 ```
