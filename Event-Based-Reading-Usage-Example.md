@@ -25,38 +25,33 @@ Note that these secondary event types are for notification purposes only and car
 
 #### Port Disconnected Example ####
 
-In this case, your callback will be triggered *once* whenever your port is physically disconnected or unplugged. Once your callback is triggered with this event, you should set a flag so that the main thread of your program knows to close and optionally re-attempt to open the port. **DO NOT ATTEMPT TO CLOSE OR RE-OPEN THE PORT FROM WITHIN THE CALLBACK FUNCTION!**
+In this case, your callback will be triggered *once* whenever your port is physically disconnected or unplugged. Once your callback is triggered with this event, you should close the port and optionally attempt to re-open it within the main thread of your program. **DO NOT ATTEMPT TO RE-OPEN THE PORT FROM WITHIN THE CALLBACK FUNCTION!**
 
 The following example shows one way to use this event trigger:
 
 ```
-// PLACE THESE IN YOUR CLASS IMPLEMENTATION, NOT IN A FUNCTION
-private volatile boolean portOpen = false;
+// PLACE SOMEWHERE GLOBALLY ACCESSIBLE
 private SerialPort comPort = null;
 
-private void openPort()
-{
-   if (comPort != null)
-      comPort.closePort();
-   comPort = SerialPort.getCommPorts()[0];
-   portOpen = comPort.openPort();
-   comPort.addDataListener(new SerialPortDataListener() {
-      @Override
-      public int getListeningEvents() { return SerialPort.LISTENING_EVENT_PORT_DISCONNECTED; }
-      @Override
-      public void serialEvent(SerialPortEvent event)
-      {
-         if (event.getEventType() == SerialPort.LISTENING_EVENT_PORT_DISCONNECTED)
-            portOpen = false;
-      }
-   });
-}
+// PLACE SOMEWHERE IN YOUR MAIN APPLICATION
+comPort = SerialPort.getCommPorts()[0];
+comPort.openPort();
+comPort.addDataListener(new SerialPortDataListener() {
+   @Override
+   public int getListeningEvents() { return SerialPort.LISTENING_EVENT_PORT_DISCONNECTED; }
+   @Override
+   public void serialEvent(SerialPortEvent event)
+   {
+      if (event.getEventType() == SerialPort.LISTENING_EVENT_PORT_DISCONNECTED)
+         comPort.closePort();
+   }
+});
 
-// PLACE SOMEWHERE IN YOUR MAIN CODE OR IN A SEPARATE THREAD
+// PLACE SOMEWHERE ELSE IN YOUR APPLICATION OR IN A NEW THREAD
 while (true)
 {
-   if (!portOpen)
-      openPort();
+   if (!comPort.isOpen())
+      comPort.openPort();
    // Implement some sort of Thread sleep or condition variable wakeup mechanism so as not to busy-loop
 }
 ```
