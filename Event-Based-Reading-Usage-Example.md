@@ -42,7 +42,7 @@ comPort.addDataListener(new SerialPortDataListener() {
    @Override
    public void serialEvent(SerialPortEvent event)
    {
-      if (event.getEventType() == SerialPort.LISTENING_EVENT_PORT_DISCONNECTED)
+      if ((event.getEventType() & SerialPort.LISTENING_EVENT_PORT_DISCONNECTED) > 0)
          comPort.closePort();
    }
 });
@@ -97,7 +97,7 @@ comPort.addDataListener(new SerialPortDataListener() {
    @Override
    public void serialEvent(SerialPortEvent event)
    {
-      if (event.getEventType() == SerialPort.LISTENING_EVENT_DATA_WRITTEN)
+      if ((event.getEventType() & SerialPort.LISTENING_EVENT_DATA_WRITTEN) > 0)
          System.out.println("All bytes were successfully transmitted!");
    }
 });
